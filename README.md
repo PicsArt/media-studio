@@ -75,7 +75,7 @@ Skills the use cases load:
 | [`screen-recording-layouts`](./skills/screen-recording-layouts) | Lay a screen recording out in a 1080x1920 vertical frame or a 1920x1080 landscape one. |
 | [`screen-recording-zoom`](./skills/screen-recording-zoom) | The house zoom for screen footage in a panel. |
 | [`screen-ui-redesign`](./skills/screen-ui-redesign) | Recreate the screens of a recording as designed motion UI. |
-| [`social-posting`](./skills/social-posting) | Post a finished video to the user's own TikTok, Instagram, YouTube or other connected accounts through the Picsart app's post preview. |
+| [`social-posting`](./skills/social-posting) | Offer once to post a final video or image the user approved to their own TikTok, Instagram, YouTube or other connected accounts, and on a yes post it through the app's post preview. |
 | [`speech-aware-cutting`](./skills/speech-aware-cutting) | Choose the moments of talking footage worth keeping and cut them so no one is clipped mid-sentence. |
 | [`spoken-captions`](./skills/spoken-captions) | Put spoken words on screen from the transcript. |
 | [`visual-style`](./skills/visual-style) | A video's style, chosen by eye and kept. |

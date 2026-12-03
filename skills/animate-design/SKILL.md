@@ -14,7 +14,7 @@ argument-hint: '[Figma link, design or assets]'
 
 # Motion — a static design becomes a motion-designed ad
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "animate-design"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "animate-design"`: the answer leads with what this job reads and names the rest in one line.
 
 The frames are not the video. They are a **design**, and a design is made of **layers**:
 panels, headlines, buttons, images, lists. Motion design animates those *elements* — a
@@ -74,7 +74,7 @@ step**, not "if you happen to need it":
 ## Context discipline — never load the whole design at once
 
 On the MCP connector a big tool result goes straight into context or the call errors. Fetch
-narrowly and persist facts to `motion.json`: read `references/figma-context.md` before the first
+narrowly and keep facts in `motion.json`: read `references/figma-context.md` before the first
 Figma call.
 
 ## Flat vs. layered — the difference that is the whole product
@@ -163,7 +163,7 @@ Two families on this plugin's `picsart` connector, and they are wired differentl
 - **Panel tools — new, each named in full below.** The tools that open a panel
   show it inside the chat and take the designer's reply from it, unlike the scene tools above. This plugin's review panel is **`picsart_scene_editor`** (the
   scene editor — the pair-review surface: it **plays** the scene document in the browser, free,
-  and returns the designer's verdict + edit-request comments; **pass it the document as `sceneUrl`
+  and returns the designer's verdict + edit-request comments; **give it the document as `sceneUrl`
   whenever you have one, otherwise as `scene`, never video/media**). It is a *review* surface — motion is authored by you through
   `picsart_scene_patch`, not picked per-layer inside the panel. `picsart_scene_editor`
   **replaces the old scene inspector** and its motion-suggestion drafts, which no longer exist. There is
@@ -211,8 +211,8 @@ activities, three different rules:
   scene validates or rendered — these are *ground truth*. **Do not eyeball, describe, or infer
   the composition from the image and act on that guess** — your visual read is not a substitute
   and will be wrong about coordinates, layer boundaries, and fonts. Read each through the tool
-  that owns it: `picsart_scene_query_layout`, `picsart_scene_diff_layouts` (what changed between
-  two frames — opacity-blind, so check fades yourself), `picsart_scene_capabilities`,
+  that owns it: `picsart_scene_query_layout` (read on each of two frames for what changed between
+  them — and check fades yourself), `picsart_scene_capabilities`,
   `picsart_media_probe`, `picsart_scene_fonts`, `picsart_scene_validate`.
 - **Judgment is yours — apply it on the facts, with the designer.** What moves, which preset,
   what timing, which element is focal, essential vs decorative, when to override a default — this
@@ -223,8 +223,11 @@ activities, three different rules:
 - **Author through tools — never hand-write the artifact.** `picsart_scene_patch`,
   `picsart_scene_apply_preset`, `picsart_scene_apply_template`. **Never hand-write scene
   JSON, or type a coordinate/value you didn't get from a tool** — mint every edit through the tool.
+  The one exception is a layout no template or recipe fits (motion-design-craft's ASSET-COMPOSITION):
+  measure the supplied assets with tools, choose the layer values deliberately, and enter them
+  through `picsart_scene_patch`.
 - **Show / preview**: `picsart_scene_editor` (view the motion moving) or `picsart_scene_export` (a rendered video). Never describe motion in prose.
-- **Validate / render**: `picsart_scene_validate`, `picsart_scene_export`. Run `picsart_scene_lint_layout` too whenever it's in your tool list — a cheap automatic overlap/z-order pass over the whole timeline, done **before** the `contact_sheet` eye check (it's opacity-blind, so the eye check follows it, never replaces it).
+- **Validate / render**: `picsart_scene_validate`, `picsart_scene_export`. Run `picsart_scene_lint_layout` too whenever it's in your tool list — a cheap automatic overlap/z-order round over the whole timeline, done **before** the `contact_sheet` eye check (it's opacity-blind, so the eye check follows it, never replaces it).
 
 The failure to avoid isn't *thinking* — it's **fabricating a fact you could have looked up, or
 hand-building an artifact a tool should mint.** Think all you want about *what* the motion should
@@ -320,7 +323,7 @@ You may write your own message in the same style if it fits better, e.g. naming 
 
 ## The pipeline — 5 stages, gates between them
 
-| Stage | Does | Skill | Gate to pass |
+| Stage | Does | Skill | Gate to clear |
 |---|---|---|---|
 | 1 · Import | Figma design → each frame's **layer tree** (elements + transforms + assets); matched elements tagged; format set | `design-layer-import` | every animatable layer has an asset/content + transform; matched elements tagged; format set |
 | 2 · Compose | rebuild each frame as a **layered scene** (elements placed by transform), verified to match the design | this skill | each composed frame `validate`s clean **and** renders matching its design closely (list any differences) |
@@ -344,14 +347,13 @@ watched — a still hides everything. A gate passes only on evidence (a tool res
 recorded waiver, a user's yes) or a conscious override. Before naming the next stage,
 print the gate check with ✓/✗ and the evidence.
 
-**Export and Drive-save are user-initiated — never automatic.** Do **not** call
+**Export only to deliver; Drive-save only on request.** Do **not** call
 `picsart_scene_export` on your own to "show" a result (the editor already plays it on
-free frames), and do **not** upload or save the output to Picsart Drive (`picsart_drive_upload`,
-`driveSave`) as an automatic step. Both the final render *and* saving to Drive
-happen only when the designer explicitly asks for them (or clicks the panel's own
-control) — offer them, don't perform them. Producing a deliverable and stashing it in the
-user's Drive without being asked is exactly the silent, unwanted side effect this gate
-exists to prevent.
+free frames). The final render happens once — when the designer approves the last review,
+or asks for it (picsart-video-rules, DELIVER). Saving to Picsart Drive (`picsart_drive_upload`,
+`driveSave`) happens only when the designer asks for it (or clicks the result card's own
+save control) — offer it, don't perform it. Stashing a deliverable in the user's Drive
+without being asked is exactly the silent, unwanted side effect this gate exists to prevent.
 
 ## Stage 2 — compose the layers into live frames
 
@@ -418,7 +420,7 @@ the whole motion at once — see *Working mode for uploaded assets*), never by A
 **The preview is mandatory and self-standing — never skip it and never wait to be asked.**
 "Present" means you **actually call the preview** (`picsart_scene_editor` / `picsart_scene_export`)
 and show the result; it does **not** mean describing the motion in prose, citing a `validate_scene`
-pass, or saying it "should" look right. Advancing without a shown preview — or only previewing
+OK, or saying it "should" look right. Advancing without a shown preview — or only previewing
 because the designer *reminded* you to — is itself the violation, even if the motion turns out fine.
 Every pair ends the same way: **shown preview → explicit designer yes → next.** No shown preview,
 no advance; no explicit yes, no advance.
@@ -445,7 +447,7 @@ jumps into the first transition is a slideshow tell (full craft in the `motion-d
 *The opening beat*).
 
 **First, analyze the whole frame sequence — a "pair" isn't always two frames.** Before you start
-pairing, read the run with the diff tools (`picsart_scene_diff_layouts` / `query_layout`, never by
+pairing, read the run with `picsart_scene_query_layout` on each frame (never by
 eye) and find the stretches that are really **one motion across several frames**: a **scroll** (frame
 k, k+1, k+2… are the same page translated along one axis), a **zoom/pan** (B is A scaled/cropped), or
 a **highlight-in-place** (B is A with emphasis). Those runs collapse into a **single continuous beat
@@ -498,7 +500,8 @@ For a video element, use the designer's own clip via `picsart_drive_upload_ask`,
 
 ## The state — `motion.json`
 
-Keep project state in `motion.json`, updated whole at every milestone. Open the panel when the
+Keep this project's working data in `motion.json`, rewritten whole at every milestone. It holds the
+design's frames, layers and motion only; it is not a settings file. Open the panel when the
 designer asks to see the project; share the raw data if they ask for it.
 
 Its shape, and how each `motion[].kind` label maps to a preset or keyframes, are in

@@ -34,12 +34,12 @@ the pair-review surface; **we always open it on a scene document — by `sceneUr
 ```
 
 - **`verdict`** — `"approved"`: flip that seam `approved: true` in `motion.json` and open the
-  editor on the next pair. `"needs_changes"`: another pass — the comments say what and where.
+  editor on the next pair. `"needs_changes"`: another round — the comments say what and where.
 - **`documentUrl` supersedes your copy when `edited: true`** — it is the scene as the designer
-  left it. Pass the URL on, never the document: as `scene` to `patch_scene` and
+  left it. Give the URL on, never the document: as `scene` to `patch_scene` and
   `picsart_scene_export`, as `sceneUrl` to reopen. Apply further changes with `patch_scene` **to
   it**, then reopen on the result; when `edited` is false it is unchanged from what you opened.
-  Only when it could not be stored does the reply carry the scene inline as `document` — pass that
+  Only when it could not be stored does the reply carry the scene inline as `document` — give that
   as `scene` instead.
 - **`comments` (pins on the frame) / `timelineComments` (marked stretches)** are the edit-request
   channels: a pin carries its own **`instruction`** and its moment, a stretch its own **`text`** and
@@ -55,7 +55,8 @@ the pair-review surface; **we always open it on a scene document — by `sceneUr
   it: build on `documentUrl`, never restore your own positions, and treat a layer you did not make
   as theirs (full rule: `docs/widget-specs/scene-editor.md`, *Model protocol*).
 - **It renders NOTHING — there is no `videoUrl`.** Do not look for a file, claim a save, or save to
-  Drive from this reply. Export with `picsart_scene_export` only when the designer wants a file.
+  Drive from this reply. Export with `picsart_scene_export` once, to deliver: when the designer
+  approves the last review, or asks for a file. Save to Drive only when they ask.
   (`generalComment` is legacy and typically absent — read the comment arrays.)
 
 **When any panel's attached context conflicts with the designer's typed message, the MESSAGE wins.**

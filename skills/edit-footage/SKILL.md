@@ -13,7 +13,7 @@ argument-hint: '[your footage or script, a reference, a brief]'
 
 # Edit your footage
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "edit-footage"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "edit-footage"`: the answer leads with what this job reads and names the rest in one line.
 
 Everything made from the user's own footage runs here, and so does a reference reel's structure
 copied onto their script. One intake picks the **job**, and the job picks the steps. The steps
@@ -242,7 +242,7 @@ Log every source as the footage-analysis skill says, and for each one write into
 - what the shot can mean for the story, and its role (a second camera's shots may be inserts);
 - whether the range needs stabilising. This is decided here, not after a check fails.
 
-A describe of the footage charges credits: quote it and SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), or say it is skipped and why.
+A describe of the footage charges credits: quote it and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), or say it is skipped and why.
 The free reads never wait for it. The framing to the delivery shape is measured, checked and
 corrected as the footage-reframing skill says.
 
@@ -386,7 +386,7 @@ Never before the map was approved and the check, the critics and the review ran,
 Never skip one on your own. When the user explicitly asks to skip one, say its risk in one line;
 on their yes, record the skip as `skipped: user`, as the edit-pipeline skill says, and go on.
 Then DELIVER the files, the cut list (order, source file or link, in, out, the phrase each shot serves) and a
-short note the user can pass on. A file replacing one already delivered goes beside it; the old one is
+short note the user can hand on. A file replacing one already delivered goes beside it; the old one is
 removed only on a yes.
 
 ## When something fails

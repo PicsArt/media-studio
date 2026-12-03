@@ -42,14 +42,14 @@ The most common storyboard case, and the one most often mis-handled as a whole-f
 **B's text is a superset of A's** — a line, word, or block was *added*.
 
 **The non-negotiable:** the newly-added text gets its **own** entrance. Never let it just appear or
-ride in on the frame transition. **Diff A→B** (`picsart_scene_diff_layouts`, or `query_layout` on
-both as fallback) so you know which layer is `entered`, then animate that layer with `apply_preset` (`textAnimation:<name>`) — `typewriter` / `fade_in_chars` /
+ride in on the frame transition. **Diff A→B** (`picsart_scene_query_layout` on both) so you know
+which layer is `entered`, then animate that layer with `apply_preset` (`textAnimation:<name>`) — `typewriter` / `fade_in_chars` /
 `slide_up_lines` / mask-reveal (see [`SCENE-VOCABULARY.md`](./SCENE-VOCABULARY.md)), eased
 **out**. If a text block grew rather than adding a node, animate **only the new portion**, never a
 re-type of the whole block.
 
 **Caveat — the diff mislabels this pair, so don't take it at face value.** A grown string (`AI` →
-`AI Effects`) is *different text*, so `diff_layouts` (and name-matching) reports `exited`+`entered`,
+`AI Effects`) is *different text*, so a match by name or text reports `exited`+`entered`,
 i.e. "cut" — the exact trap that produces a fade. Two things fix it: (1) at import, the persisting
 substring is its **own layer** with a stable `matchKey` (see `design-layer-import`), so the shared words
 are a real matched layer, not part of a monolithic node; (2) treat a prefix/superset relationship as
@@ -97,7 +97,7 @@ the layers on and around it.
 
 | Scenario | Recipe |
 |---|---|
-| **Type-on over a real screenshot** | The prompt types itself on the actual UI: one rectangle per line of the prompt, in the input's exact background colour (or a mask per line), shrinks from left to right, line after line, so each line uncovers as if typed. Anchor each rectangle at its right edge so it shrinks toward it. Use it when the real screen must be seen; the re-typed bubble in the screen-recording-layouts skill is for when it doesn't. |
+| **Type-on over a real screenshot** | The prompt types itself on the actual UI: one rectangle per line of the prompt, in the input's exact background colour (or a mask per line), shrinks from left to right, line after line, so each line uncovers as if typed. Anchor each rectangle at its right edge so it shrinks toward it. Use it when the real screen must be seen; the re-typed bubble in the screen-recording-layouts skill (when it is among your skills) is for when it doesn't. |
 | **Prompt card** | A translucent rounded card slides in ~80 px with a fade; its lines then stagger in, each rising ~10 px over ~0.25 s, the key line in the accent colour. |
 | **Inset** | A cropped region of the recording (a second media layer on the same source, masked) slides in ~120 px inside a rounded, bordered frame, holds ~1.3 s, fades out. The border follows its content (see *Craft for any motion* in `motion-design-craft`). |
 | **Phone-frame pop** | A portrait recording in a phone frame pops in with `scale_pop` from ~0.85 (resolve its params from `get_capabilities`) plus a ~0.3 s fade, over a blurred copy of the same video at ~60% opacity that fills the frame behind it. |

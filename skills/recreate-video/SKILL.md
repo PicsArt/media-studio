@@ -13,7 +13,7 @@ argument-hint: '[reference video, your photos and text]'
 
 # Recreate a video
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "recreate-video"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "recreate-video"`: the answer leads with what this job reads and names the rest in one line.
 
 A reference video is flat pixels: nothing in it says how it was made. This use case measures it,
 fragment by fragment, and rebuilds it as a scene the user can edit, with their own content. The
@@ -36,7 +36,7 @@ Before acting on a stage, load the skills in its row that apply to this job, als
 | 6. Check each fragment | — | reference-fragment-matching, motion-tracking-from-video, motion-review, quality-review |
 | 7. Join the fragments and lay the sound | — | reference-fragment-matching, scene-building-basics |
 | 8. The user reviews | REVIEW | — |
-| 9. Deliver | DELIVER | — |
+| 9. Deliver | DELIVER, ASK | — |
 
 
 ## 1. Take the reference in
@@ -86,6 +86,10 @@ stills across it with `picsart_media_video_stills`. From the stills, decide whet
 what reference-fragment-matching can rebuild. When it is not, say what of it can and cannot be
 rebuilt, and stop unless the user still wants it.
 
+The recreation keeps the reference's frame, because every size and position is read in its pixels.
+When the user asked for another ratio, say so here: it is built in the reference's frame, and a
+reframe of the export to their ratio is offered at the end.
+
 ## 3. The fragment plan
 
 Split the reference and take the global census as the reference-fragment-matching skill says.
@@ -134,3 +138,5 @@ the fragment it lives in, and through its check again.
 ## 9. Deliver
 
 DELIVER as picsart-video-rules says.
+When the user asked for another ratio, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) after it whether to reframe the export to it with
+`picsart_media_reframe_video`.

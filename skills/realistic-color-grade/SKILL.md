@@ -1,6 +1,6 @@
 ---
 name: realistic-color-grade
-description: Make a video's colours look more realistic and natural with the ai_realism look — take the over-processed, plastic look off footage with a gentle grade, a shine correction on skin and light colour grain, and choose its values per video. Use when asked to make video colors more realistic, natural or camera-like, to make footage look real, to take the glossy or plastic look off skin, or to add subtle grain for realism.
+description: Make a video's colours look more realistic and natural with the ai_realism look — take the over-processed, plastic look off footage with a gentle grade, a shine correction on skin and light colour grain, and choose its values per video. Use when asked for a realistic color grade, to make video colors more realistic, natural or camera-like, to make footage look real, to take the glossy or plastic look off skin, or to add subtle grain for realism.
 metadata:
   category: authoring
   version: '1.1'
@@ -21,7 +21,7 @@ editor does by hand on footage that looks too clean, too saturated or too glossy
    alone.
 3. **Light colour grain over the whole frame**, as a camera sensor's.
 
-Every pass is subtle on purpose. If the change is visible at a glance, it is too strong.
+Every round is subtle on purpose. If the change is visible at a glance, it is too strong.
 
 The footage decides the grain, not the wording: a request that names only the colours still gets
 grain when the footage is perfectly smooth, and none when it is already noisy
@@ -77,13 +77,13 @@ softened). For control over those, see the last section.
 
 ## Traps
 
-- **The skin pass needs a person in frame.** With nobody segmented it does nothing, so footage
+- **The skin round needs a person in frame.** With nobody segmented it does nothing, so footage
   without people gets the grade and the grain only.
 - **The layer must render its own media.** If the host layer also carries `effects`, or is a
   `scene_ref`, its source is drawn as a nested composition, which is never segmented, so the shine
   correction is skipped. Keep the host's own `effects` empty, and put any other effect on an
   adjustment layer above it.
-- **Some targets skip the skin pass.** The grade and the grain still render there.
+- **Some targets skip the skin round.** The grade and the grain still render there.
 - **It is a static look.** In a layer's `looks`, list it before any look that moves or pads its
   subject, or validation refuses the order.
 

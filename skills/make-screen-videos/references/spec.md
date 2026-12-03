@@ -41,11 +41,12 @@ yours from your own moments and stills.
 | `language` | the BCP-47 tag of every word on screen (`en`, `es`, `pt-BR` …): the user's language, unless they chose the recording's |
 | `font` | a bold face that draws every character in `language`, as a catalog `key` or a live face's file URL: see [The font](#the-font) |
 | `style`, `brand` | the style chosen at stage 6, by its id, and the brand colours mapped onto it, as the visual-style skill says. The build resolves them and colours every layer from them. Left out, the build uses its old dark palette: always set it |
-| `clip` | `"mask"`: panels with rounded corners, clipped by masks. `"nest"`: each panel is a nested scene the size of the panel, with square corners. Start with `"mask"`; the use case's check says when to switch |
+| `clip` | `"mask"`: panels with rounded corners, clipped by masks. `"nest"`: each panel is a nested scene the size of the panel, with square corners. `"mask"` uses an inline `mask.clip` for rounded panels; `"nest"` uses a square nested panel. The use case's check says when to switch |
 | `sourceAudio` | `"mute"`, the default, or `"keep"`: the recording's clips at speed 1 play its own sound. The build warns about each kept clip it speeds up. |
 | `duration` | only when the uploaded copy is shorter than the recording the moments were read from |
 | `hook.title` | the hook, one entry per line |
 | `hook.duration`, `outro.duration` | leave them out |
+| `outro.duration` | the default reserves the 0.3 s CTA delay, its entrance (normally 0.5 s) and 3 s fully visible: normally 3.8 s total. A shorter custom length is extended to that hold, with an `outro_extended` warning |
 | `outro.cta` | the call to action, one entry per line |
 
 ## A promo: prompt over result
@@ -192,7 +193,7 @@ a chapter the recording does not show. Every word is in `language`.
 
 | Words | Rule |
 |---|---|
-| **Hook** | One or two short lines, at most eight words in all, said the way a creator talks, as the retention-hooks skill's hook rules say: "my notes were a mess." "so I asked for a deck" not a slogan ("Rough notes in. A pitch deck out.") and never a greeting ("Hi, today I'll show you…"). `[]` when the picture carries the hook alone |
+| **Hook** | The supplied words are fully readable on frame 0; entrance animations apply only to later titles. One or two short lines, at most eight words in all, said the way a creator talks, as the retention-hooks skill's hook rules say: "my notes were a mess." "so I asked for a deck" not a slogan ("Rough notes in. A pitch deck out.") and never a greeting ("Hi, today I'll show you…"). `[]` when the picture carries the hook alone |
 | **Prompt lines** | The request as the viewer should read it: the user's own words cut to the request, typos fixed, nothing private such as a name, an email or a key. About 30 characters to a line, at most three lines. Only a request the recording shows being typed |
 | **Feature lines** | For a step with no typed request: what the step shows, as a claim its stills prove ("Scan your pantry with the camera"), never dressed up as a request someone typed. About 30 characters to a line, at most two lines |
 | **Chapter words** | One word each, naming what its stages show, in the order the work happened |
@@ -232,10 +233,10 @@ The font must draw every character of the words, accents included (scene-buildin
   `licenseType`, `page` and `pageSize`, all optional. It returns one page of its catalog (`total`,
   `page`, `pageSize`, `hasNext`), each face with its `key`, `displayName`, `style` and, for most,
   `licenseType`, and nothing about which scripts a face covers. Narrow it with `query`, `family`
-  and `licenseType` rather than paging through the whole catalog, and pass only what the schema
+  and `licenseType` rather than paging through the whole catalog, and give only what the schema
   documents.
 - The same `query` also searches the live catalog by name and returns each face in `live.fonts`,
-  with its `style` and a ready-made `asset`. The build declares no font assets, so pass that
+  with its `style` and a ready-made `asset`. The build declares no font assets, so give that
   asset's `uri`, the face's `https` `.ttf`/`.otf` file on a picsart.com host, as `font` itself.
 - Pick a face whose `style` is `Bold`, since the weight is in the face (scene-building-basics), and prefer
   `licenseType: "commercial"`, since a promo is published.

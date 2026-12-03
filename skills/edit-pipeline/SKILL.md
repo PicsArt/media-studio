@@ -168,8 +168,8 @@ did not get changes before the user approves it. Once the user approves the map,
 - Before every review, check the scene's colours against the brand's by reading them: every colour it sets is in
   the record's `brand.palette` (or the own-brand format's colours), and text only in a colour the
   guide allows on text. Away from text, pure black and white and any see-through colour (a fade, a
-  scrim) pass, unless the guide forbids them (`brand.neutrals: false`). Where commands run,
-  `python3 scripts/record.py palette-check edit-footage.json scene.json` does it; with no palette in the record it is `open`, never a pass.
+  scrim) are fine, unless the guide forbids them (`brand.neutrals: false`). Where commands run,
+  `python3 scripts/record.py palette-check edit-footage.json scene.json` does it; with no palette in the record it is `open`, never an OK.
 - Before every review of a reel built to a sheet, check its end: the reel ends at its length (half
   a second over at most, a tenth short at most), and the clip on screen at the end (the last one
   in, when cards stack) holds at most 1.5 s longer than the sheet's last beat, stretched to that
@@ -222,7 +222,7 @@ Every check in the pipeline, measured or by eye, follows these:
 2. **Measure steadiness on a fixed detail with texture, with captions and overlays left out.** A
    tracker on a caption or on plain paper reads still when the camera moves.
 3. **Every verdict says its method and its confidence.** What could not be measured, seen or
-   heard is `open`, never a pass. An open finding goes to the user as an A/B, or for a look.
+   heard is `open`, never an OK. An open finding goes to the user as an A/B, or for a look.
 4. **A check flags and offers an alternative.** It never drops a shot the user approved.
 5. **A fix never changes a locked row.** It reports the clash instead.
 6. **Fix rounds are capped** as `picsart-video-rules` says. Then show what is left, as an A/B.
@@ -235,7 +235,7 @@ Every check in the pipeline, measured or by eye, follows these:
    free. Write each check's result into the version's `gates`.
 9. **A stranger watches before the user does.** Each draft the user will see first gets a cold
    watch, as the quality-review skill says, with `cuts: true`, its calls quoted first and a
-   SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before round 1 unless every call is quoted at 0 credits: each moment also asks where a cut
+   SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before round 1 unless every call is quoted at 0 credits: each moment also asks where a cut
    felt like a jump or too fast, and why. Each jump it lists is fixed, or kept with its reason in
    the version's `gates`. Nobody who knows the brief judges whether a stranger follows the cut.
 

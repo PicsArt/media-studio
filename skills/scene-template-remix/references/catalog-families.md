@@ -32,7 +32,7 @@ definition is newly authored behavior, not a verified clone of a shipped impleme
 
 1. Keep the original source and read the actual host before edits; page a large one with `picsart_scene_inspect`. Reuse parameters while they express the requested change.
 2. Make bounded `picsart_scene_patch` edits using known source addresses. A shared definition affects every reference; give an instance-specific definition a unique id and retarget only its intended consumer.
-3. Validate the assembled host and query actual ids/root times. Use supported `picsart_scene_lint_layout` relationships and independent explicit comparisons for remaining intent. Run contract records with `picsart_scene_check_contracts`; do not claim syntax validation proves design intent.
+3. Validate the assembled host and query actual ids/root times. Use supported `picsart_scene_lint_layout` relationships (one call per window) and independent explicit comparisons for remaining intent. Run expected values over a window with `picsart_scene_check_motion`; do not claim syntax validation proves design intent.
 4. Inspect full-resolution `picsart_scene_contact_sheet` with `resolution` set to the composition dimensions, frames before, during and after behavior, including delayed hosts, and watch continuous video for pacing.
 5. Compare default, changed-parameter and deeper-edited instances. Confirm the intended target changed and unrelated hosts did not. Record numerical, visual and unverified evidence separately.
 
@@ -137,7 +137,7 @@ entry instead. Deeper customization means parameter keyframes, a supported mask,
 
 Validate schema/provider availability, then inspect before/after and intermediate frames for
 strength, alpha, edge coverage and clipping. For animated parameters check the actual interval.
-Layout/contract passes cannot establish blur strength or mask paint. Report missing renderer
+Layout and relationship passes cannot establish blur strength or mask paint. Report missing renderer
 support or render failures explicitly; never interpret a silent/no-op picture as successful styling.
 
 ## Caption decorations: measured shape versus arbitrary scene artwork
@@ -148,7 +148,7 @@ Discover each preset's params; row padding/size/gap/offset use font-em units, wh
 uses pixels. Changing copy or wrapping changes measured boxes. Not every highlight preset
 smoothly travels between words; do not promise a motion behavior from a name.
 
-Fetch `caption-decorations` before deeper editing. Use a unique local
+Fetch `caption-decorations`, when it is among your skills, before deeper editing. Use a unique local
 `type:"decoration"` asset for a measured procedural shape (`boxW`/`boxH` are resolved after
 row geometry), or `type:"scene"` plus row `content:{kind:"scene_ref",sceneRef:...}` for arbitrary
 artwork. Follow the row schema: do not paste visual-layer `assetId`, `fit` or `bounds` fields.

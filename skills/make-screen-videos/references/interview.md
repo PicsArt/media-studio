@@ -105,7 +105,8 @@ These two are independent and weigh the same: ask them together, two questions i
 
 - Question: "How should it sound?" · Header: `Sound`. Offer only what this package can make:
   the user's voice needs speech in the recording.
-  - "My own voice from the recording" — "Kept at normal speed where you speak."
+  - "My own voice from the recording" — "Whole and captioned in a tutorial or a 16:9 explainer; in a
+    short or a promo, only where a clip plays at normal speed, chopped and uncaptioned."
   - "Silent, words on screen" — "Free. You can add a track when you post."
 - Question: "What should the viewer do at the end?" · Header: `Ending`
   - "Try it in <product>" — "Shown, and said if there's a voice, in at most five words."

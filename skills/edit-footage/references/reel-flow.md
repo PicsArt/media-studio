@@ -266,7 +266,7 @@ simple" or "no style" makes it a Clean Cut, at the job's default pace.
 ## 3. Read the footage
 
 The watch is how the moments are judged by their picture as well as their words, so it is never
-dropped silently: skipping it is the user's choice, made in the watch's SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) below. Run the challenger on
+dropped silently: skipping it is the user's choice, made in the watch's SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) below. Run the challenger on
 the quote first. The quote line says what the No means: "No: skip it, pick from the transcript and
 stills", and in a few words what the stills miss (a reaction, a demonstration, a gesture between
 words). When the picture plainly carries nothing the words do not (one speaker to camera, a
@@ -338,7 +338,7 @@ Header "First draft".
 
 When the user said "just make it", state the passes in one line and take the recommended draft.
 With several reels, the passes run for one reel at a time, the strongest first. Save the answer to
-`passes`, and at each pass after this say where you are in one line: "Pass 1 of 3 · the cut".
+`passes`, and at each round after this say where you are in one line: "Round 1 of 3 · the cut".
 
 ## 6. Plan the cut
 
@@ -368,7 +368,7 @@ short, with two or three openers as the options. Build once that is settled.
 ## 7. Build the takes
 
 Reuse assets already made for this footage. If the build needs new charged assets, quote
-those operations and SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) as picsart-video-rules says before making them.
+those operations and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) as picsart-video-rules says before making them.
 With no charged operations, build directly.
 
 Build each take with the footage-reframing skill's `scripts/reel_cut.py`, from the plan speech-aware-cutting
@@ -438,7 +438,7 @@ of position in a 1080-wide frame, 0.03 of scale and 3°, and `fit_motion.py comp
 placement (`startOffset`) is the layout, said beside it. Fix a move outside those limits and
 check again while corrections make progress. If the evidence or a tool limit prevents a match,
 report which part differs, by how much and why. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to accept that approximation
-or change the approach before the cut's REVIEW; an unresolved difference is not a pass.
+or change the approach before the cut's REVIEW; an unresolved difference is not an OK.
 
 Then run the QC inspector on the take's draft, as SKILL.md's step 9 says, and fix what it
 finds; write its findings as the `qc` stage's `verdict` (QC). Then run quality-review's critic panel (the six `critic-*` agents when you have them, or each critic from its brief, as quality-review's critic panel says) on the take the
@@ -531,7 +531,7 @@ or unlisted). When the full video is on someone else's channel, name the show in
 first comment instead.
 
 When the brief has no `analytics`, offer once, in one line, to read the posted reel's numbers in
-about a week from screenshots. With more reels to go, the next one starts at its first pass. Then
+about a week from screenshots. With more reels to go, the next one starts at its first round. Then
 offer one next step: another platform's length, or another take.
 
 ## When something fails
