@@ -210,8 +210,9 @@ art direction deliberately differs from travel (banking, gaze, a stationary expr
 
 A track can carry a Lua `expression` instead of, or on top of, keyframes. It must `return`, sees
 `value` (the keyframed base) and `time` in **layer-local seconds**, zero at that layer's start,
-and returns `Vec.v2(x, y)` for vec2 properties. Moving the layer's start moves the expression's
-onset too; do not subtract that start again. For a nested scene, map root time into the containing
+and returns `Vec.v2(x, y)` for vec2 properties on layer or shape-group tracks, never a Lua table.
+Shape-group scale uses factors: `Vec.v2(1, 1)` is unchanged size. Check nested group expressions
+explicitly; validation alone may miss an invalid return. Moving the layer's start moves the expression's onset too; do not subtract that start again. For a nested scene, map root time into the containing
 composition first, including reference trim/speed, then subtract the child's start. Keyframe
 `timeMode` does not turn an expression's clock into root time. Check delayed/nested instances with
 `picsart_scene_query_layout` at their mapped start and later moments.
@@ -232,7 +233,7 @@ of every `transforms[]` entry. Use this offset formula only with compatible pare
 and intended Placement motion. For shared transform-stack motion, use an owner instead. Self-reads
 of the property being defined and cyclic dependencies are refused. Consult the current expression
 schema for available getters; there is no arbitrary live shape-size or text-metrics getter.
-Unlike `$eval`, this is a per-frame dependency. Validate and query the actual delayed/nested instance;
+Unlike `{"$eval": …}`, this is a per-frame dependency. Validate and query the actual delayed/nested instance;
 local `time` formulas on separately started layers need clock mapping even when their text matches.
 
 A value that follows a parameter through drawn poses is a `by` track (see `character-rigging`, "Poses keyed to a dial", when it is among your skills),
@@ -332,7 +333,7 @@ Four presets write a number parameter's `default`, applied with `picsart_scene_a
 (`motionPreset:<id>` and `"parameter": "<name>"`); the layers read the parameter, so one value drives
 every part that shares it.
 
-On a cartoon rig (a `scene_ref` layer drawing `scene://rig-humanoid` or `rig-face`), pass the rig
+On a cartoon rig (a `scene_ref` layer drawing `scene://rig-humanoid` or `rig-face`), give the rig
 layer as `layerId` and its control as `parameter` (`random_pulse` on `blink`, `cycle` on `breath`):
 the track is bound on that layer, so each instance moves on its own. The rigs and `walk_cycle` are in
 `character-rigging` when it is among your skills.
@@ -479,11 +480,11 @@ not decode on iOS).
 ## Validate the mechanism and its result
 
 For reversals, jumps, overshoot, acceleration peaks or settling, inspect the actual output-frame times. Read [Frame-complete motion validation](references/frame-motion-validation.md) for independent thresholds and coverage limits. Run `picsart_scene_check_motion` with an explicit root-time window and the actual export FPS; explicit queries cover only the times actually requested. Do not claim frame-complete evidence unless every relevant frame and channel was compared. Construct rigid relationships with a shared owner or supported binding first; numerical checks do not replace ownership or visual inspection.
-For painted results (a label centered in its box, padding around ink, a region that must hold still) read [Rendered pixel assertions](references/pixel-validation.md) after the geometry and motion checks pass.
+For painted results (a label centered in its box, padding around ink, a region that must hold still) read [Rendered pixel assertions](references/pixel-validation.md) after the geometry and motion checks succeed.
 
 Read `picsart_scene_recipe motion-pattern-library` and fetch its **Validation by pattern** reference before accepting a motion. Use its **mechanics** rows for pivots/transform order, easing, local clocks, expressions, text selectors, and motion blur;
 use its pattern rows for the intended beat. `picsart_scene_validate` accepts structure, not choreography.
-Query evaluated geometry at the decisive events and extrema; run supported relationship contracts;
+Query evaluated geometry at the decisive events and extrema; run supported lint relationships;
 inspect rendered frames and playback for paint-only effects and perceived timing. Never substitute
 authored keyframe values or a successful export for evidence that the evaluated result is correct.
 

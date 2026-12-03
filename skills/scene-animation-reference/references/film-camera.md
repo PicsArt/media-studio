@@ -17,13 +17,20 @@ centre, the focus stays centred through the zoom and nothing drifts.
    `cameraExempt: true`, outside `world`.
 
 The pan is an empty parent moved against the subject (the After Effects null); the push-in is
-`camera.zoom` (the `push_in` preset does it). When the subject is a rig walking, key it with
-`walk_cycle` and `steps`, and never settle it by hand afterwards: a second writer on the same tracks
-is what pops at the stop.
+`camera.zoom` (the `push_in` preset does it). A rig under `world` cannot walk forward: a walk that
+travels needs a layer with no parent, and the walk presets refuse one under a parent. To follow a
+walker, take it out of `world` as a root layer, walk it in place (`travel: "in_place"`) and apply
+`ground_scroll` to `world` with the same walk numbers, so the set moves with the steps and the walker's
+planted foot stays put (character-rigging's `rig-act` reference, when it is among your skills). Never leave the walker under the
+parent that scrolls: it would ride with the ground and its feet would slide. Never settle a walk by
+hand afterwards: a second writer on the same tracks is what pops at the stop.
 
 Verify with `picsart_scene_query_layout` at two times: near layers move by the pan, the background
 layer by half.
 
+
+**A character in a picture place.** Stand it on the place's floor with `motionPreset:on_floor` and check it with `picsart_scene_lint_layout`
+`on_floor`: see cut-from-one-picture in character-rigging, when it is among your skills.
 
 Draw a mid-band object to end below the floor's top edge: the ground band paints over the mid band,
 so an object ending on the floor line shows its base sliding against the floor as the camera pans.
@@ -32,6 +39,6 @@ Check each shot in `picsart_scene_lint_layout`: `{"kind": "bleed", "members": [{
 plate past the frame edges it bleeds at the first sample (four edges: it covers the frame) at every
 sample, so no band shows a cut edge; and `{"kind": "order", "axis": "paint", "members": [front piece,
 character, ground]}` holds the paint stack front to back (on `axis: "depth"` a character and the ground
-tie at `z = 0` and pass whatever paints first). Scenery drawn past the frame is listed neither as
+tie at `z = 0` and the check succeeds whichever paints first). Scenery drawn past the frame is listed neither as
 mostly off canvas nor in `edgeCut`; the front piece's overlap with the ground stays a collision marked
 `depthStacked`, intended.

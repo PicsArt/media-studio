@@ -31,9 +31,9 @@ applies; only the inputs differ:
   B the first settled state after it: two beats, two parts or two layouts of the same scene. Author
   A→B pair by pair, exactly as below.
 - **No import, so tag the matched elements yourself.** An element present in both states (the same
-  shape, logo, panel, bubble or recording) is matched. Diff the two states with
-  `picsart_scene_diff_layouts`, passing those pairs as `matchHints`, or `picsart_scene_query_layout` on
-  both, and read off the delta.
+  shape, logo, panel, bubble or recording) is matched. Read both states with
+  `picsart_scene_query_layout`, one call per state, pair the matched elements by your tags and read
+  off the delta.
 - **Shape changes, borders, masks, camera moves and sound sync** follow *Craft for any motion*
   below; read [`references/ENGINE-GOTCHAS.md`](references/ENGINE-GOTCHAS.md) before the first mask.
 - **The motion lives in the scene that has the layers.** When the final video is a stitch of
@@ -47,12 +47,11 @@ applies; only the inputs differ:
 
 ## Read the design before animating it
 
-**First, read what changed** — from tool facts, not by eye. Diff the pair with
-`picsart_scene_diff_layouts` (pass frame A, frame B, and the import `matchKey`s as `matchHints`);
-it classifies each layer as moved / resized / restyled / content-changed / entered / exited /
-unchanged with root-space deltas. If the tool is unavailable, fall back to `picsart_scene_query_layout`
-on A *and* B and diff by hand. Either way, **check fades yourself** — the diff sees only `visible`,
-not numeric opacity, so an opacity change reads as unchanged. **Animate only what
+**First, read what changed** — from tool facts, not by eye. Run `picsart_scene_query_layout` on
+frame A *and* on frame B (one call per frame, each at a time inside that frame), pair the layers by
+the import `matchKey`s and subtract the boxes: each layer is moved / resized / restyled /
+content-changed / entered / exited / unchanged. **Check fades yourself** — a layer that did not move
+can still have faded, so read its opacity at A and at B. **Animate only what
 changed; leave unchanged layers still.** The full frame-diff procedure and the
 change→motion/easing/duration/reduced-motion mapping live in
 [`references/MOTION-PRINCIPLES.md`](references/MOTION-PRINCIPLES.md).
@@ -198,8 +197,9 @@ a visible bug. They hold for any motion, in any scene.
 
 - **Frame a region, not a guess.** The zoom that frames a button, message or result comes from the
   region's size against the recording's fitted scale, and the position from the region's centre:
-  the screen-recording-layouts skill's framing formula, which holds for any frame size. On a panel in a vertical
-  promo, the screen-recording-zoom skill's house zoom sets the numbers.
+  the screen-recording-layouts skill's framing formula (when it is among your skills), which holds for any frame
+  size. On a panel in a vertical promo,
+  the screen-recording-zoom skill's house zoom, when it is among your skills, sets the numbers.
 - **Push in on the payoff.** Start wide, hold a beat (~0.15 s), then push to the detail (~0.6 s on
   the house curve) so it lands just before the narrator names it.
 - **Keep what must not be seen off screen.** Cut ~0.3 s before a warning banner or error toast
@@ -223,7 +223,7 @@ a visible bug. They hold for any motion, in any scene.
 **Checking**
 
 - **Check the middle, not just the ends.** Most motion bugs live mid-move: doubles, gaps, square
-  corners, pops. For every move, look at frames at 25%, 50% and 75% of it — pass those times to
+  corners, pops. For every move, look at frames at 25%, 50% and 75% of it — give those times to
   `picsart_scene_contact_sheet` — and at a larger `resolution`, zoom into the edges and corners of
   those rendered frames, not only the editor's preview.
 
@@ -331,3 +331,11 @@ card(s) in the reply's `selected` and say in one line which one you kept (picsar
   moving stretch before approving, and check its 25/50/75% frames (see *Check the middle*).
 - **Two copies on screen, a border left behind, a mask off its layer** — the continuity and
   container tells (see *Craft for any motion*).
+
+### End cards for vertical promos and ads
+
+CTA text uses at least 44 px font size in a 1080-wide frame (scale proportionally at other
+widths). Keep each intended line on one row; choose a condensed font for long commands or URLs.
+Use high contrast, and keep the full text inside the platform safe zone: 55–78% of the height
+on 9:16, with at least 60 px from both side edges. Hold all CTA text fully on screen together
+for at least 3 s after its entrance completes.

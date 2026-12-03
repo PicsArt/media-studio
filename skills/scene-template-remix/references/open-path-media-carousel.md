@@ -25,7 +25,7 @@ Two inputs deliberately separate geometry from timing:
 exact wrapped phase is transparent. A wrapped position jumps from end to start:
 that jump is intentional only while paint is hidden. Check opacity at the seam,
 and motion within each continuous travel interval, not a global no-jump claim.
-At high speed a narrow fade may pass between output frames; inspect whole playback.
+At high speed a narrow fade may occur between output frames; inspect whole playback.
 
 `globalScale`, `scaleDepth`, `scaleMin` and `depthAngleDeg` control 2D depth scale,
 not depth sorting. `depthAngleDeg` and `rotationFollow` accept numbers or dynamic
@@ -59,10 +59,14 @@ path placement and endpoint opacity; `unit_0__card__surface_0` owns entry paint.
 Query actual IDs after nesting, inline insertion or detaching; preserve composition
 scopes that expression lookups depend on.
 
-The following contract specifies midpoint position and a transparent seam. Run it with `picsart_scene_check_contracts`, and also check effective opacity near the initial entry. Geometric visibility alone does not prove painted visibility:
+The following two motion records specify midpoint position and a transparent seam, each a one-frame window at 30fps (the end is excluded, so `2` to `2.01` holds only the frame at 2 seconds). Run each with `picsart_scene_check_motion`, and also check effective opacity near the initial entry. Geometric visibility alone does not prove painted visibility:
 
 ```json
-{"version":1,"timeSpace":"root","contracts":[{"id":"arch-midpoint","window":{"start":2,"end":2.001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"unit_0__card"},"channel":"centerY","min":149.9,"max":150.1}},{"id":"hidden-wrap","window":{"start":4,"end":4.001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"unit_0__card"},"channel":"effectiveOpacity","min":0,"max":0.001}}]}
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":2,"end":2.01},"checks":[{"id":"arch-midpoint","kind":"value_range","target":{"id":"unit_0__card"},"channel":"centerY","min":149.9,"max":150.1}]}
+```
+
+```json
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":4,"end":4.01},"checks":[{"id":"hidden-wrap","kind":"value_range","target":{"id":"unit_0__card"},"channel":"effectiveOpacity","min":0,"max":0.001}]}
 ```
 
 The following motion record requires rightward travel only within a continuous interval, excluding its invisible reset. Run it with `picsart_scene_check_motion`; it establishes only the frames in its window:
@@ -80,7 +84,7 @@ The following illustrative pixel record specifies red paint at the midpoint with
 Negative controls: remove both spatial tangents (midpoint must fail), replace phase
 with `return -time/4` (rightward motion must fail), or change red to the background
 color (pixel presence must fail). Restore the original and rerun **unchanged** checks.
-Never widen tolerances to make a wrong curve pass.
+Never widen tolerances to make a wrong curve succeed.
 
 After changing cards, curves, phase or hosts, rebase targets, expected bounds, root
 times and pixel regions. Run `picsart_scene_lint_layout` over entry, extrema and seams; off-canvas

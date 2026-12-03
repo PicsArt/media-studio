@@ -65,7 +65,7 @@ or two: a gap that short reads as a blink.
 
 **Captions are a `captions` layer, never text layers.** One layer takes the transcript's segments (word timings) and a
 `caption_style` preset by id; `picsart_scene_capabilities` with `sections: ["captions"]` lists the styles and decorations,
-and caption-decorations says how to choose. For a recorded line, get the timings from `picsart_media_transcribe` with
+and caption-decorations says how to choose, when it is among your skills. For a recorded line, get the timings from `picsart_media_transcribe` with
 `text` set to the script. **Music under speech is one `audio` layer** at volume 30 between lines and 15 under speech, dipping
 before each line and returning over 0.6 s: not a volume curve keyed by hand.
 
@@ -92,14 +92,14 @@ Check the first build with `picsart_scene_query_layout` at a few times before yo
 layer 76,000 px wide or half a frame off shows there.
 
 **A scene written as a file** can go directly to tools that accept an inline `scene`: read the
-file's JSON and pass that object. When an actual scene edit returns a `sceneUrl`, use that URL
+file's JSON and give that object. When an actual scene edit returns a `sceneUrl`, use that URL
 for later calls. Do not make an unchanged edit just to obtain a URL.
 
 ## Author compactly
 
 A scene that stays small stays editable. Prefer, in this order:
 
-- **Draw a set or prop as one SVG import** (`picsart_scene_import_svg_path` with `svg`), not many hand-made shapes: every `<path>` comes in with
+- **Draw a set or prop as one SVG import** (`picsart_scene_import_svg_path` with `svg`, or `svgUrl` for a generated or uploaded SVG you cannot read), not many hand-made shapes: every `<path>` comes in with
   its own paint, and a later SVG shape paints on top (the importer orders the items). Ids in the markup are not carried over; name layers yourself.
 - **Computed motion is a live `expression`**, not sampled keys: see the `computing-values` recipe (`picsart_scene_recipe`).
 - **The same motion on several layers**: `picsart_scene_patch` `copyAnimation` from one layer to the others, not a copy of each track.
@@ -110,4 +110,4 @@ A scene that stays small stays editable. Prefer, in this order:
 
 ## Reusable parts
 
-When you build a custom character or a part the user may want to adjust, declare root `parameters` for the knobs they will want (pose, expression, timing, strength): plain names in their terms, tight `min`/`max` (not 0..4000), a `default`, a `group` per body part or concern, a `description`. A draggable point is `type: "vec2"` with `frame: "composition"`, or `frame: {"layer": "<id>"}`. Motion goes in root `actions` whose `parameters` tracks key only number, boolean, text, color, vec2 or vec3 parameters, with no `$eval` (`scene-animation-reference`, `references/named-actions.md`). `picsart_scene_tune` (see `motion-design-craft`) tunes what is declared, plus root layers' position.
+When you build a custom character or a part the user may want to adjust, declare root `parameters` for the knobs they will want (pose, expression, timing, strength): plain names in their terms, tight `min`/`max` (not 0..4000), a `default`, a `group` per body part or concern, a `description`. A draggable point is `type: "vec2"` with `frame: "composition"`, or `frame: {"layer": "<id>"}`. Motion goes in root `actions` whose `parameters` tracks key only number, boolean, text, color, vec2 or vec3 parameters, with no `{"$eval": …}` (`scene-animation-reference`, `references/named-actions.md`). `picsart_scene_tune` (see `motion-design-craft`) tunes what is declared, plus root layers' position.

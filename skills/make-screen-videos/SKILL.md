@@ -14,7 +14,7 @@ argument-hint: '[screen recording and the video you want]'
 
 # Screen video
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "make-screen-videos"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "make-screen-videos"`: the answer leads with what this job reads and names the rest in one line.
 
 A screen recording is mostly waiting, and what it shows is a few pixels of dense UI. The same
 recording can become very different videos: a set of 20-second shorts that each show how easy one
@@ -164,7 +164,11 @@ styles, video 1 finished, or the written plan of every video. Then say the agree
 as picsart-video-rules's Asking says, with what costs: "Then: you pick a style on three stills, I build
 short 1, you review it (free, as many rounds as you like), then I build the other four in the same
 style and you review them together. Whatever costs is quoted first." Store it in the record
-and repeat its line at each pass.
+and repeat its line at each round.
+
+On "Short 1, finished", skip stage 6's stills: build in the recommended style, say it in one line,
+and offer the other two at REVIEW. On "The written plan of every short", write stage 7's plan for
+every chosen video before stage 6.
 
 ## 6. The style
 
@@ -217,6 +221,10 @@ The sound was chosen in the interview. Make it as `references/routes.md` says:
 
 - **The user's own voice** (`input.hasAudio`, a transcript that is not thin): kept whole, never cut
   mid-sentence, captioned from its transcript as `picsart_media_transcribe` returned it.
+  That is what the tutorial build does (`narration: "own"`): a tutorial, and a feature explainer at
+  16:9. The promo build (a how-to short, a feature explainer at 9:16, a promo) has only
+  `sourceAudio: "keep"`: the recording's sound under clips at 1×, chopped at the jump cuts and never
+  captioned, and a timelapse keeps it under its reveal alone. `references/routes.md` says it per route.
 - **Captions and music, or text only**: nothing to add here.
 
 
@@ -268,7 +276,18 @@ editor, their document replaces yours (picsart-video-rules): patch it instead.
 Validate the build with `picsart_scene_validate`, then check it with quality-review, at most 8
 moments to a contact sheet: the hook, the end of each beat where its push has landed, the ending,
 and the moment of each warning left in. Ask the questions `references/routes.md` gives for the
-kind. Then the polish pass, which quality-review runs:
+kind.
+
+**Private data, before the cold watch, the critics and REVIEW**, so before the polish round (the
+earlier sheets show the user only their own recording). Run the screen-recording-analysis skill's
+privacy round on every text you read for this video, on its stills and in its transcript. With real data, cover each
+hit it keeps, and each name or address you saw, with the screen-recording-layouts skill's `cover.py`, in the
+style's surface colour, and patch the cards in; with a demo account, the keys, tokens and card
+numbers only. A box on screen for a whole step can be cut or framed out instead. Cover again after
+every build: a build drops the patched cards. Never open REVIEW with a hit uncovered; say in the
+review line what was covered.
+
+Then the polish round, which quality-review runs:
 
 - the build's colours and entrances keep to its style (visual-style's `adherence.py`);
 - nothing on the visual-style skill's list of defaults that look machine-made, unless it is
@@ -280,7 +299,7 @@ kind. Then the polish pass, which quality-review runs:
 - the first frame is a real moment (the payoff, or the problem it solves), not a login screen or
   an empty app;
 - a vertical video's draft gets quality-review's cold watch against its viewer track, quoted first
-  as it says, with its SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before round 1 unless every call is quoted at 0 credits: its first
+  as it says, with its SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before round 1 unless every call is quoted at 0 credits: its first
   two pieces test the hook, and its floor line goes in the review line. When the user says no, the
   review line says "no cold watch yet";
 - then quality-review's critic panel runs on every draft (the six `critic-*` agents where the host has
@@ -289,17 +308,8 @@ kind. Then the polish pass, which quality-review runs:
 Then grade the brief with quality-review's `checklist.py`: the message, the destinations, the length,
 the hook and the ending from the record, and the plan's step lines. Fix only what it says no to.
 
-**Private data, before anything is shown.** Run the screen-recording-analysis skill's privacy pass on every
-text you read for this video, on its stills and in its transcript. With real data, cover each
-hit it keeps, and each name or address you saw, with the screen-recording-layouts skill's `cover.py`, in the
-style's surface colour, and patch the cards in; with a demo account, the keys, tokens and card
-numbers only. A box on screen for a whole step can be cut or framed out instead. Cover again after
-every build: a build drops the patched cards. Never open REVIEW with a hit uncovered; say in the
-review line what was covered.
-
-**Masks first.** The first contact sheet must include a panel. If it fails with `the authored mask
-carries no clip`, masks are not rendering here (the screen-recording-layouts skill has the dated fact): build the
-same spec again with `clip: "nest"` and check that build. REVIEW opens the mask build; the nest
+**Masks first.** The first contact sheet must include a panel. On `mask_clip_invalid` or an authored-mask render failure, rebuild the same spec with
+`clip: "nest"`, check that build and follow the existing review/render fallback. REVIEW opens the mask build; the nest
 build is the one that renders.
 
 **Judge legibility on a still, not on softness alone**: crop a `picsart_media_video_stills` sheet

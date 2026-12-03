@@ -11,10 +11,10 @@ argument-hint: '[what you want to make]'
 
 # Getting started with Picsart Video
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "get-started"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "get-started"`: the answer leads with what this job reads and names the rest in one line.
 
 Read picsart-video-rules first. One job: in a turn or two, the user knows their account works, has
-Picsart open beside the conversation if they want it and the host can, and knows what to ask for next. Nothing here charges credits.
+Picsart open beside the conversation where the host can, and knows what to ask for next. Nothing here charges credits.
 
 If the user installed Picsart Video in the middle of a task, do stage 1, then go back to that task
 in the same conversation. Offer the rest in one line at the end instead.
@@ -24,7 +24,7 @@ Before acting on a stage, load the skills in its row that apply to this job, als
 | Stage | Gate | Skills |
 |---|---|---|
 | 1. The account and the credits | — | — |
-| 2. Open Picsart, when the host has it | ASK | — |
+| 2. Open Picsart, when the host has it | — | — |
 | 3. What Picsart Video does | — | — |
 | 4. Where to start | ASK | — |
 
@@ -41,8 +41,10 @@ Call `picsart_balance` with `{}`.
 
 ## 2. Open Picsart, when the host has it
 
-Only when the open-picsart-app skill is among your skills: offer it as that skill says. Without it,
-skip this stage and say nothing about it: not every host can open Picsart beside the conversation.
+Only when the open-picsart-app skill is among your skills: open Picsart as that skill says, straight
+away and without its question. Opening it shows the use case cards, the one place the user sees
+everything they can start, and it charges nothing. Without the skill, skip this stage and say nothing
+about it: not every host can open Picsart beside the conversation.
 
 ## 3. What Picsart Video does
 
@@ -63,15 +65,21 @@ user (picsart-video-rules's Tools).
 
 ## 4. Where to start
 
-Offer the use cases in this package that fit the user, in their words. Name only use cases that
+**Picsart opened in stage 2:** the cards beside the conversation are where they choose. Say that in one
+line, in their words, add that they can also just say what they want to make, and end the turn: no
+question here, so the cards are the only choice on screen. If the user then says they cannot see the
+cards, offer the use cases as below: not every host draws them.
+
+**Picsart did not open** (no skill, not signed in, or the call failed): offer the use cases in this
+package that fit the user, in their words. Name only use cases that
 are here: look at the skills you have, not at this list. Today they can include:
 
-- `make-screen-videos`: a screen recording of an app or website becomes how-to shorts, a promo or a
+- `make-screen-videos` (when it is among your skills): a screen recording of an app or website becomes how-to shorts, a promo or a
   tutorial;
 - `animate-design`: a design or the user's own images and clips become an animated ad or reel;
-- `edit-footage`: the user's own footage becomes a tight vertical short or a finished
+- `edit-footage` (when it is among your skills): the user's own footage becomes a tight vertical short or a finished
   edit, the best moments in order, with captions and music if they want them;
-- `make-clips`: one long video (a podcast, an interview, a stream) becomes several standalone
+- `make-clips` (when it is among your skills): one long video (a podcast, an interview, a stream) becomes several standalone
   clips, each one moment, with captions;
 
 ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with 2–4 of them, plus "Just explore". On a use case, start it by its name, from its first
