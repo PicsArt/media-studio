@@ -78,7 +78,8 @@ the cheaper alternative first, before anything is spent.
 - **No recording yet → open the upload in your first reply.** When the message carries no recording
   (no attachment, no link, no Drive file named), call
   `picsart_drive_upload_ask({ accept: 'video', purpose: 'your screen recording' })` in that same turn,
-  with one line on what happens once it is in, and ask the interview's first question beside it.
+  with one line on what happens once it is in. Ask nothing beside it: one panel per turn, so the
+  interview's first question waits for the turn after the upload reply.
   If the host cannot show the upload, follow picsart-video-rules's `references/HOST.md`.
 - A link the user pasted, or a file in their Picsart Drive: bring it in as picsart-video-rules's Asset URLs
   say. Every tool below reads the recording by the URL that comes back.
