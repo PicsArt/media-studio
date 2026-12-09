@@ -1,7 +1,9 @@
 {
   "name": "picsart-media-studio",
+  "displayName": "Picsart",
   "version": "1.4.2",
   "description": "Picsart Media Studio skills for Claude: create, edit, preview and render videos and images from your own clips and photos, Picsart Drive and Picsart templates, as editable scenes. No generative AI: analysis can use AI to understand your media, and every change to it is an algorithmic edit or your own.",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Picsart",
     "url": "https://picsart.com"
