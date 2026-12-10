@@ -25,13 +25,13 @@ Use cases, the entry points a user asks for:
 
 | Skill | Description |
 |---|---|
-| [`animate-design`](./skills/animate-design) | Turn static material into a real motion-designed video. |
-| [`assets`](./skills/assets) | Open the Picsart Assets panel on what the user made with Picsart. |
+| [`animate-design`](./skills/animate-design) | Turn a Figma design or the user's own assets (photos, logos, screens, frames) into a motion-designed video. |
+| [`assets`](./skills/assets) | Open the Picsart Assets panel on what the user made. |
 | [`edit-footage`](./skills/edit-footage) | Make videos from the user's own footage, or copy a reel's structure onto their script. |
 | [`get-started`](./skills/get-started) | Get started with Picsart Video. |
 | [`make-clips`](./skills/make-clips) | Cut one long video into several standalone clips. |
 | [`make-screen-videos`](./skills/make-screen-videos) | Turn a screen recording of an app or site into videos. |
-| [`recreate-video`](./skills/recreate-video) | Rebuild a reference video as an editable animated scene that moves and looks like it. |
+| [`recreate-video`](./skills/recreate-video) | Rebuild a reference video as an editable animated scene with the same layout, timing and motion, with the user's own photos and text in place of the original's. |
 
 Skills the use cases load:
 

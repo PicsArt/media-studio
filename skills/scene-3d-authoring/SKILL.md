@@ -28,6 +28,11 @@ composition camera (`picsart_scene_recipe scene-animation-reference`, "Depth and
 entries that work that way are tagged `2.5d` (`flip_in`, `flip`, `tilt_3d`, and the camera moves
 `orbit`, `dolly`, `push_in`).
 
+A look the 3D fields do not reach (custom geometry, particles, a shader-like effect) can be a three.js
+module you write, played by a 2D scene: read
+[references/three-js-scenes.md](references/three-js-scenes.md) for the module contract, a starter and
+its render limits before writing one.
+
 Every asset a 3D scene names — a model, a picture, a video — is a public https URL. Build the
 document inline and change it with `picsart_scene_patch`.
 
