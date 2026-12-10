@@ -1,6 +1,6 @@
 ---
 name: edit-footage
-description: Make videos from the user's own footage, or copy a reel's structure onto their script - a vertical reel, a highlight reel, a montage, a photo slideshow, a lesson filmed to camera, B-roll under a voice-over, an interview with B-roll, or a remix of a reference reel - cut on the words, checked, choices shown as A/Bs. Use for "edit my footage", "edit my video", "make a reel from this", "remix this reel with my script". Not for several clips from one long video (make-clips), a screen recording, a short film from a script or idea with no reference reel, or rebuilding a reference's animation with the user's photos (recreate-video).
+description: Make videos from the user's own footage, or copy a reel's structure onto their script - a vertical reel, a highlight reel, a montage, a photo slideshow, a lesson filmed to camera, B-roll under a voice-over, an interview with B-roll, or a remix of a reference reel - cut on the words, or add effects; checked, choices shown as A/Bs. Use for "edit my footage", "edit my video", "make a reel from this", "remix this reel with my script". Commands /broll, /cut-footage-into-reel, /effects-*. Not for several clips from one long video (make-clips), a screen recording, a short film from a script or idea with no reference reel, or rebuilding a reference's animation with the user's photos (recreate-video).
 metadata:
   uses: edit-pipeline, reel-structure, footage-analysis, footage-reframing, speech-aware-cutting, retention-hooks, realistic-color-grade, scene-building-basics, spoken-captions, quality-review, film-finishing, edit-on-your-computer, screen-recording-layouts, face-hiding, photo-slideshow, caption-decorations, quick-merge-and-export, screen-recording-zoom, film-cutting, motion-design-craft, motion-pattern-library, scene-template-remix, custom-transitions, linked-element-motion, visual-style, resting-frame-rules, motion-review, motion-tracking-from-video
   optional: realistic-color-grade, spoken-captions, edit-on-your-computer, face-hiding, photo-slideshow, caption-decorations, quick-merge-and-export, screen-recording-zoom, film-cutting, motion-design-craft, motion-pattern-library, scene-template-remix, custom-transitions, linked-element-motion, visual-style, resting-frame-rules, motion-review, motion-tracking-from-video
@@ -16,8 +16,8 @@ argument-hint: '[your footage or script, a reference, a brief]'
 When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "edit-footage"`: the answer leads with what this job reads and names the rest in one line.
 
 Everything made from the user's own footage runs here, and so does a reference reel's structure
-copied onto their script. One intake picks the **job**, and the job picks the steps. The steps
-share one record, one way to resume, and the same checks; what differs is which steps a job runs
+copied onto their script. One intake picks the **job**, and the job picks the steps. The cut jobs'
+steps share one record, one way to resume, and the same checks; what differs is which steps a job runs
 and what each one makes.
 
 ## The jobs
@@ -31,6 +31,7 @@ line, and keep it in the record's `job`. Ask only when two jobs fit equally. A c
 | `reel`, `highlight`, `montage`, `slideshow`, `lesson` | one or several vertical shorts from talking footage, action or photos: the best moments, cut on the words | `references/reel-flow.md`, with `references/reel-jobs.md` |
 | `broll-voiceover`, `talking-broll`, `footage-story` | one finished video to a brief or a story found in it: B-roll under a voice-over, an interview with B-roll, footage with no words | the numbered sections below, with `references/jobs.md` |
 | `remix` | a reference reel's structure (beats, shots, caption pattern, pace, bed) on the user's own script or topic, as slides, voice and video | `references/remix-flow.md` |
+| `effects` | effects or motion graphics on the user's finished video, kept whole: asked for with no edit, cut or recut, or a reel asked to stay uncut; after a reel delivered here, on that cut, never recut; never ask whether to cut | `references/effects-flow.md` |
 
 Several standalone clips from one long video (podcast clips, split-screen podcast shorts, clips
 in a channel's look) are not a job here: they are the make-clips use case's. Say so in one line,
@@ -100,7 +101,8 @@ first, each option saying what it changes. The step names are your bookkeeping, 
 ## The record
 
 The record is the edit-pipeline skill's, named `edit-footage.json`, kept where that skill says: on
-disk, in Drive or in the conversation, the same keys in each, for every job. Its `pipeline` is the
+disk, in Drive or in the conversation, the same keys in each, for every cut job; the `effects` job
+keeps none. Its `pipeline` is the
 job's record stages, from `references/jobs.md`. **On every start, read it first**: when it exists
 or the user pastes it back, load the edit-pipeline skill, find where to resume as it says (its
 `status` where commands run), say where you resume in one line, and go on from there. Never redo a
@@ -154,7 +156,7 @@ memory. The user never has to drive the stages; they answer questions and choose
 - **State the defaults, never ask them**, and put them into the record's `brief.assumed` at once:
   everything on screen as shot, since the user's footage is cleared (a law firm's, clinic's or
   bank's included); the length and destination from the reference, else the job; the finish, a
-  full-resolution conform when the originals are on this computer, else a full-quality export; no
+  full-resolution conform when the originals are on this computer and no effects are asked, else a full-quality export; no
   credits or voice without a go-ahead. One line says them; the user changes any by saying so.
   Never ask "everything as shot?", nor about rights, consent, releases or legal clearance; never
   ask anyone to confirm that a document is real, and never hide or leave out a shot for clearance
@@ -162,7 +164,7 @@ memory. The user never has to drive the stages; they answer questions and choose
   the independent check finds them (stage 9). A rule goes into `standing` only in the user's own
   words.
 - **The reference.** When the brief, the brand pack and the user's channel give no reference for
-  the pace and the look, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once, in the first reply: "What should guide the edit?" with the
+  the pace and the look, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once, in the first reply: "What should guide the edit?" with the
   options my brand or channel, a reel I'll share, I'll describe it, and skip, you decide. It is the
   only question at intake. A `reel`, `highlight`, `montage` or `slideshow` asks its cut instead
   (`references/reel-flow.md`, Which cut), whose Match a reel takes a reel to follow. Uploads and the free reads go on meanwhile; it never waits on the files.
@@ -194,7 +196,7 @@ for their **pace** and their **format**, never their content:
   rewritten; a file you cannot take is asked for with `picsart_drive_upload_ask`. Another
   creator's reel lends its format only.
 - what the footage can match: each element reproduced, approximated (say how) or impossible.
-  Anything not reproduced: ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with a rendered mock, one free frame of their footage in the
+  Anything not reproduced: ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with a rendered mock, one free frame of their footage in the
   format (`picsart_scene_contact_sheet`) beside the reference still. Everything reproduced: say so in one line and go on.
 
 The step is done only with a sheet that passes and no element open, as the edit-pipeline skill's
@@ -242,14 +244,14 @@ Log every source as the footage-analysis skill says, and for each one write into
 - what the shot can mean for the story, and its role (a second camera's shots may be inserts);
 - whether the range needs stabilising. This is decided here, not after a check fails.
 
-A describe of the footage charges credits: quote it and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), or say it is skipped and why.
+A describe of the footage charges credits: quote it and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with the question tool `references/HOST.md` puts first for your host, where it names one, with those options; otherwise, with those options, on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, else `picsart_ask`; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". A yes on a `picsart_ask` panel to the quote it carries is the user's own yes: "Answer: Yes, go ahead", "Answer: Yes, up to N credits for this task", or a model option the panel offered with its price, or with its charge said to be unknown until it runs, which approves that option's quote or disclosed charge; call the charged tool in that same turn and never ask for it again in chat. "No", or any other answer, is not a yes: nothing is charged, and no spend limit overrides it. Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), or say it is skipped and why.
 The free reads never wait for it. The framing to the delivery shape is measured, checked and
 corrected as the footage-reframing skill says.
 
 ## 4. Takes, when someone speaks
 
 For a speaker, pick the best take of each line and the talking segments as the
-speech-aware-cutting skill says. For a voice-over, pick its take. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) only when two takes
+speech-aware-cutting skill says. For a voice-over, pick its take. ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) only when two takes
 are equally good and differ in what they say.
 
 ## 5. Look and sound
@@ -268,7 +270,7 @@ are equally good and differ in what they say.
 - **Sound**: mixed in the scene as audio layers, never outside it: the voice placed on its
   lines, every audio layer given an explicit duration (one without it repeats), room tone under
   the cuts. Music follows the job's default in `references/jobs.md`; when it is offered,
-  ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with a rendered A/B.
+  ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with a rendered A/B.
   A track the user brings is received with `picsart_drive_upload_ask` (`accept: 'audio'`).
 
 ## 6. The meaning map
@@ -310,7 +312,8 @@ run the challenger on it and record its verdict with `stage: "plan"` (the CHALLE
 ## 8. Build the drafts
 
 Build the scene as the scene-building-basics skill says: the montage, the voice, captions in the
-brand font when the job has them (the spoken-captions skill), the end card. Validate it and export
+brand font when the job has them (the spoken-captions skill), the end card. Effects the user asked
+for go on as `references/reel-flow.md`'s stage 7 says. Validate it and export
 a free draft, named by its version. A font the scene cannot load is surfaced; never substitute
 one.
 
@@ -345,7 +348,7 @@ written as the `critics` stage's `verdict`.
 Show first the strongest complete draft that passed the check, never a partial or unchecked one,
 opened cold as picsart-video-rules says. Once the user has answered, the meaning map beside it when
 it is not yet approved, then the version: its name first, what changed (the meaning diff's lines, one per change, a dropped keeper always among them), the check's
-verdict and anything open. Every taste choice is two rendered drafts side by side; ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which,
+verdict and anything open. Every taste choice is two rendered drafts side by side; ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which,
 never in words alone. Ask only the choices that change the film; take the rest as stated
 defaults. A note
 that holds everywhere becomes a standing decision; a note that changes a shot's meaning needs its
@@ -357,12 +360,16 @@ worked in it and anything the user praised, in their words.
 On the finish chosen at intake:
 
 - **The export**: export the approved scene at the delivery resolution with `picsart_scene_export`,
-  which is free, its sources the full-resolution files the user gave.
+  which is free, its sources the full-resolution files the user gave, or for footage on this
+  computer the full-resolution copies the edit-on-your-computer skill's export puts in place of the
+  proxies.
 - **The conform**, when the originals are on this computer: rebuild the approved cut from them at
   full resolution, as the edit-on-your-computer skill says, with the grade applied there. This is
   the finish for footage on this computer unless the user asks for the export: a scene export of
   the proxies is a draft, never the delivery. Upload nothing more for it than a check that runs
-  only Picsart needs (a transcript of the master), and keep the master on this computer.
+  only Picsart needs (a transcript of the master), and keep the master on this computer. A cut with
+  effects never takes the conform, which would drop them: its finish is the export, from the
+  full-resolution copies uploaded on the user's yes, as `references/effects-flow.md`'s intake says.
 
 Then check the final master, whichever finish it is, before it is delivered:
 
@@ -393,4 +400,4 @@ removed only on a yes.
 
 - A stage's tool fails: say which stage and why, and stop there; the record keeps the place.
 - The footage cannot do what the brief asks (no shot for a beat): say which beat, with the
-  closest shots, and ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which to use.
+  closest shots, and ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which to use.

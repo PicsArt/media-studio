@@ -4,11 +4,16 @@ How this host performs the five interactions in `picsart-video-rules`.
 
 | Interaction | How |
 |---|---|
-| **ASK** | `picsart_ask` for any closed choice, a multi-select included (look it up as picsart-video-rules says before deciding it is absent), so the options show as buttons the user taps; then the host's own question tool: `AskUserQuestion` in Claude Code, and in the Claude apps (claude.ai, the desktop and mobile apps, Cowork) the tool they offer for tappable options. Never type options as a list in chat where either tool exists. One question per call unless picsart-video-rules allows two; 2–4 options each, the recommended one first with " (Recommended)" at the end of its label, and each option's `description` saying what it changes. `header` is at most 12 characters. A choice of several items (which shorts, which steps) uses `multiSelect: true`; more than four go as two questions in one call, or a numbered list in text. The tool adds an "Other" answer itself. A question for words (a message, a hook in the user's own words) is plain text, not the tool. Only when the host offers no such tool: one message with numbered options |
+| **ASK** | In Claude, the host's own question tool for any closed choice, a multi-select included, so the options show as buttons the user taps: `AskUserQuestion` in Claude Code, and in the Claude apps (claude.ai, the desktop and mobile apps, Cowork) the tool they offer for tappable options. `picsart_ask` instead (look it up as picsart-video-rules says before deciding it is absent) when the options are pictures (a look, a character), which those tools cannot show, and where neither tool exists. Takes a generation just made are never put in any question while its card offers the pick (picsart-video-rules, rule 4); when it cannot (a model's own several outputs, no card shown), ask as above. Never type options as a list in chat where any of them exists. One question per call unless picsart-video-rules allows two; 2–4 options each, the recommended one first with " (Recommended)" at the end of its label, and each option's `description` saying what it changes. `header` is at most 12 characters. A choice of several items (which shorts, which steps) uses `multiSelect: true`; more than four go as two questions in one call. A single pick from more than four keeps the four best, the recommended one included, and the user can name another under Other; when none can be cut, `picsart_ask` takes up to six. The tool adds an "Other" answer itself. A question for words (a message, a hook in the user's own words) is plain text, not the tool. Only when the host offers no such tool: one message with numbered options |
 | **REVIEW** | The scene editor board the use case names. Where the app draws it, the user reviews there. The decision and the fallback are below |
 | **SHOW** | The URL as a Markdown link, with one line on what it is |
-| **SPEND** | `picsart_ask` (else `AskUserQuestion`) whose question itself carries the quote: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"). The app may fold the text written before a question, and on a phone the question can cover it, so a quote only there may never be seen. Its options, the same on every question surface: for a quote in credits, "Yes, go ahead", "Yes, up to N credits for this task" and "No"; for a quote in US dollars, or none, "Yes, go ahead" and "No" alone, and no credit spend limit covers it. Never as a typed question ("Should I go ahead?"). Within a spend limit the user stated, no question: quote in one line, call, then say what it spent and what remains (picsart-video-rules, SPEND rule 3) |
+| **SPEND** | In Claude, the host's own question tool (`AskUserQuestion` in Claude Code, the tappable-options tool in the Claude apps; else `picsart_ask`) whose question itself carries the quote: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"). The app may fold the text written before a question, and on a phone the question can cover it, so a quote only there may never be seen. Its options, the same on every question surface: for a quote in credits, "Yes, go ahead", "Yes, up to N credits for this task" and "No"; for a quote in US dollars, or none, "Yes, go ahead" and "No" alone, and no credit spend limit covers it. Never as a typed question ("Should I go ahead?"). Within a spend limit the user stated, no question: quote in one line, call, then say what it spent and what remains (picsart-video-rules, SPEND rule 3) |
 | **DELIVER** | `picsart_scene_export`, then the link |
+
+**The credit offer.** Once per project (once per conversation outside a use case), the first SPEND for
+a video is the credit offer, as the use case's model step says. Its question names
+the best model with its price and the cheaper ones beside it, said like a person; each option is a model with
+its price, the recommended one first, and the last is "No". The pick is the yes to that model's quote.
 
 ## What a board sends back
 
@@ -21,6 +26,16 @@ ASK the one thing you need, with the options the board offered. A board's first 
 preview, never an approval.
 
 The editor's approval comes as its `approved` verdict (the Accept button) or as a chat message.
+
+## Work to read before a question
+
+The Claude apps fold text written between tool calls into a short summary, and on a phone a
+question can cover the text above it. So a script, story, plan or list of ideas the user must read
+to choose is never written just before ASK or a board in the same turn. Where the app offers a tool
+that sends the user a message in full (`SendUserMessage`), send the work with it, then ASK or open
+the board. Otherwise end the turn with the work as your last message, closing with one line on how
+to go on ("Reply OK, or tell me what to change"). The user's reply is the answer: OK approves the
+work, a note changes it. Then ASK or open the board for what is still open, as the step says.
 
 ## When a board is not drawn
 
