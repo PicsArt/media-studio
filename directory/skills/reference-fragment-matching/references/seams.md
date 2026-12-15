@@ -55,7 +55,9 @@ assumptions: [ "the bar rests at y=642, measured in F3" ]
 
 ## Checking the whole clip
 
-A fragment that matches on its own says nothing about the joined clip. Over the whole reference:
+A fragment that matches on its own says nothing about the joined clip. Over the whole reference
+(the first three read a render of the joined clip, so before REVIEW only the stills and the
+whole-clip comparison in `references/whole-clip-diff.md` run, as it says):
 
 - `picsart_media_flow_diff` with `fps: "auto"`, which scores each fragment and the seams between
   them;

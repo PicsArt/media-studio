@@ -41,8 +41,8 @@ Premise: what the video is, in at most 120 words, as its maker would pitch it.
   and why they are worth hearing, by 6 s. A viewer who watches with the sound off must hit both
   from the frames and the words on screen (the spoken-captions skill's muted round, when it is among your skills).
 - **1 to 3 must-not-thinks**: the wrong beliefs this video invites, never a caveat.
-- **3 to 6 after-watch questions**, each with its answer. The user confirms them with the story or
-  the script.
+- **3 to 6 after-watch questions**, each with its answer, for the cold watch's viewers: never put
+  to the user as questions to answer.
 
 Never show the track to a viewer. A critic sees only the must-knows the gap list quotes. After a
 cold watch the track changes only on the user's yes: a track that moves to fit a draft measures

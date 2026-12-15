@@ -52,7 +52,9 @@ The two lists:
 
 - `sheets`: the times every 0.5 s from the first frame to the last, split into lists of at most
   as many times as one `picsart_scene_contact_sheet` call renders. Take one contact sheet per
-  list; they are free.
+  list; they are free. When the record holds a brand swap list, add close sheets of each span it
+  times (a logo reveal, a replaced transition), every 0.1 s, split the same way into as many calls
+  as the span needs: a reveal can fall between 0.5 s sheets.
 - `words`: every block of words on screen, with when it starts and ends. Add each spoken line, if
   there is one, with its time from the transcript.
 
@@ -78,6 +80,8 @@ Each critic gets the following and nothing else:
   from the source stills is;
 - **the cold watch's gap list**, when one ran: where viewers lost the thread, in their own
   words. Never the viewers' whole accounts.
+- **the brand swap list**, when the record holds one (recreate-video's stage 1e): the reference's
+  own-product elements with their spans, and the brand's real logo, name, icon, screens and badges.
 
 ## What each returns
 
@@ -99,7 +103,7 @@ no problems; it never invents one to fill the note.
 at once: `critic-roots`, `critic-radical`, `critic-interface`, `critic-story`, `critic-growth`
 and `critic-art`. Each agent holds its own lens, temper and note shape. Give each only what the
 section above gives: the sheets, the source stills, the words, the goal, the destination, and the
-brief, the look board and the gap list when they exist, as files or links. Also give each any
+brief, the look board, the gap list and the brand swap list when they exist, as files or links. Also give each any
 label, watermark or credit the user asked for in the picture, in their words, or "none". Each
 returns its note as JSON.
 
@@ -148,7 +152,7 @@ line with the side you took.
    core sentence, the must-fixes and the `choices` as the `critics` stage's `verdict` on the stage
    entry when it is marked done: the record goes on to delivery only with it, or with the user's
    skip.
-4. The review line (said after the user answers when the draft opened cold, picsart-video-rules
+4. The review line (said after the user replies when the draft opened cold, picsart-video-rules
    "A draft opens cold"; otherwise with the draft) opens with the core sentence, then the
    must-fixes made, the conflicts and how each was decided, and what was dropped.
 

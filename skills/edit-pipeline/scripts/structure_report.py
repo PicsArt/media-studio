@@ -27,7 +27,9 @@ sheet or clip made from it], "media_inputs": [every URL the new video's pictures
 not checked, and say so; only an explicit empty list says nothing was used. The reference list
 must identify the reference. With `--own-brand` the reference is the user's own channel: its
 on-screen copy passes as "own brand, allowed", and so does a URL also listed in the media's
-"brand" list (its logo, end card and fonts). Its spoken words still fail rule 1. Words and captions are not checked while the corresponding
+"brand" list (its logo, end card and fonts). Its spoken words still fail rule 1, except a line
+the user chose to keep and passed with `--allow`, which is taken out of any run it sits in, so
+only four or more other words beside it still fail; without `--own-brand`, `--allow` never exempts speech. Words and captions are not checked while the corresponding
 reference cells are unknown and no transcript covers the speech.
 
 Prints Markdown, or JSON with --json. Exits 1 when a content rule fails, 0 otherwise, 2 for bad
@@ -55,7 +57,11 @@ def line_of(text: str) -> str:
 def row_hit(hit: Json, ids: List[str]) -> Json:
     """A shared run with the row it starts in, and every row it runs through."""
     rows = list(dict.fromkeys(ids[hit["line"] - 1:hit["end_line"]]))
-    return {"row": rows[0], "rows": rows, "words": hit["words"], "text": hit["text"], "pieces": hit["pieces"]}
+    found = {"row": rows[0], "rows": rows, "words": hit["words"], "text": hit["text"], "pieces": hit["pieces"]}
+    for key in ("start", "ref_starts"):
+        if key in hit:
+            found[key] = hit[key]
+    return found
 
 
 # A speaker's label before a quoted line ('Dot: "…"'), and a timing note ('from 63.7 s').
@@ -110,13 +116,40 @@ def spoken_text(text: Any, speaker: bool = False, notes: re.Pattern = NOTES,
 
 # Pass A: copied verbatim from main at the supplied baseline. Keep its raw cells
 # and its quoted-text handling independent of the cleaned comparison below.
+def label_words(script: str) -> List[bool]:
+    """For each word of the script, as the words rule reads it, whether it is a speaker's label:
+    one that opens a row or follows a ';' outside a quote."""
+    flags: List[bool] = []
+    for line in script.splitlines():
+        at = 0
+        for m in SPEAKER.finditer(line):
+            if m.start() and inside_quote(line[:m.start()]):
+                continue  # a colon inside the quoted line is the line's own words
+            flags += [False] * len(reuse_guard.normalise(line[at:m.start()]).split())
+            flags += [True] * len(reuse_guard.normalise(m.group(0)).split())
+            at = m.end()
+        flags += [False] * len(reuse_guard.normalise(line[at:]).split())
+    return flags
+
+
+def inside_quote(before: str) -> bool:
+    """Whether the text after `before` is inside a quotation it opened."""
+    return before.count('"') % 2 == 1 or before.count("\u201c") > before.count("\u201d")
+
+
+def reference_labels(reference: str) -> List[bool]:
+    """`label_words` for the reference, word for word as `find_hits` reads it (a field per NUL)."""
+    return [flag for field in reference.split("\0") for flag in label_words(field) + [False]]
+
+
 def quoted_text(text: str) -> str:
     """Quoted words without their presentation or timing notes, as '"part 2 soon" (white, top)
     from 63.7 s' writes them; a line with words outside its quotes is kept whole."""
     text = str(text or "")
     quotes = [m.group(1) or m.group(2) for m in sheets.QUOTED.finditer(text)]
     rest = without_notes(sheets.QUOTED.sub(" ", text), voice=True)
-    return " ".join(quotes) if quotes and not re.search(r"\w", rest) else spoken_text(text, notes=re.compile(r"\(([^()]*)\)"), voice_notes=True)
+    # Separate quotes stay separate lines: ' | ' is no word, but it ends a kept line.
+    return " | ".join(quotes) if quotes and not re.search(r"\w", rest) else spoken_text(text, notes=re.compile(r"\(([^()]*)\)"), voice_notes=True)
 
 
 def caption_lines(texts: List[str]) -> List[str]:
@@ -167,11 +200,14 @@ def guard(reference: str, ours: List[Json], field: str, allow: List[str],
                                    for c in candidates)]
     hits = []
     for found in candidates:
-        # Exemptions hold per line: each piece may be user-allowed or a genre phrase.
-        exempt = reuse_guard.allowed(found, allow)
+        # Exemptions hold per line: each piece may be user-allowed or a genre phrase. Speech
+        # beside a kept line counts only what is left once the kept line is taken out.
+        exempt = (reuse_guard.kept_speech(found, allow, script, label_words(script), reference_labels(reference))
+                  if field == "voice"
+                  else reuse_guard.allowed(found, allow))
         is_genre = (not exempt and genres is not None
                     and reuse_guard.allowed(found, allow + list(reuse_guard.GENRE_PHRASES)))
-        found = {k: v for k, v in found.items() if k != "pieces"}
+        found = {k: v for k, v in found.items() if k not in ("pieces", "start", "ref_starts")}
         if exempt:
             continue
         (genres if is_genre else hits).append(found)
@@ -238,12 +274,14 @@ def cleaned_guard(reference: str, ours: List[Json], field: str, allow: List[str]
                         candidates.append(found)
     hits = []
     for found in candidates:
-        # Exemptions are checked against the whole run.
-        exempt = reuse_guard.allowed(found, allow)
+        # Exemptions are checked against the whole run; speech, against what the kept lines leave.
+        exempt = (reuse_guard.kept_speech(found, allow, script, label_words(script), reference_labels(reference))
+                  if field == "voice"
+                  else reuse_guard.allowed(found, allow))
         is_genre = (not exempt and genres is not None
                     and (reuse_guard.allowed(found, allow + list(reuse_guard.GENRE_PHRASES))
                          or genre_without_notes(found, ours, field, allow)))
-        found = {k: v for k, v in found.items() if k != "pieces"}
+        found = {k: v for k, v in found.items() if k not in ("pieces", "start", "ref_starts")}
         if exempt:
             continue
         (genres if is_genre else hits).append(found)
@@ -306,11 +344,11 @@ def reference_voice(sheet: Json) -> str:
 
 
 def main_reuse(sheet: Json, ours: List[Json], transcript: Any,
-               allow: List[str]) -> Tuple[List[Json], List[Json], List[Json]]:
+               allow: List[str], voice_allow: Optional[List[str]] = None) -> Tuple[List[Json], List[Json], List[Json]]:
     """Pass A: main's rules() comparison path, with its original text forms."""
     spoken = (reuse_guard.reference_text(transcript) if transcript is not None
               else reference_voice(sheet))
-    words = guard(spoken, ours, "voice", [])
+    words = guard(spoken, ours, "voice", voice_allow or [])
     genres: List[Json] = []
     # Every word the reference says or shows, its transcript's speech included, one text per cell,
     # field by field so consecutive Voice cells stay one stream of speech.
@@ -347,11 +385,11 @@ def main_reuse(sheet: Json, ours: List[Json], transcript: Any,
 
 
 def cleaned_reuse(sheet: Json, ours: List[Json], transcript: Any,
-                  allow: List[str]) -> Tuple[List[Json], List[Json], List[Json]]:
+                  allow: List[str], voice_allow: Optional[List[str]] = None) -> Tuple[List[Json], List[Json], List[Json]]:
     """Pass B: remove the closed annotation grammar from sheet and script cells."""
     spoken = (reuse_guard.reference_text(transcript) if transcript is not None
               else spoken_text(reference_voice(sheet), True))
-    words = cleaned_guard(spoken, ours, "voice", [])
+    words = cleaned_guard(spoken, ours, "voice", voice_allow or [])
     genres: List[Json] = []
     cells = [[spoken_text(b[f], f == "voice") if sheets.said(b.get(f)) else ("\0" if sheets.unknown(b.get(f)) else "") for b in sheet["beats"]]
              for f in reuse_guard.WORD_FIELDS]
@@ -377,8 +415,10 @@ def rules(sheet: Json, mapping: Json, transcript: Any = None, media: Optional[Js
           allow: Optional[List[str]] = None, own_brand: bool = False) -> List[Json]:
     allow = allow or []
     ours = mapping["rows"]
-    a_words, a_captions, a_genres = main_reuse(sheet, ours, transcript, allow)
-    b_words, b_captions, b_genres = cleaned_reuse(sheet, ours, transcript, allow)
+    # A line of the user's own channel they chose to keep may be spoken again; anyone else's never.
+    voice_allow = allow if own_brand else []
+    a_words, a_captions, a_genres = main_reuse(sheet, ours, transcript, allow, voice_allow)
+    b_words, b_captions, b_genres = cleaned_reuse(sheet, ours, transcript, allow, voice_allow)
     # Each pass applies its own genre and allow exemptions; a hit either one keeps counts.
     words = union_hits(a_words, b_words)
     captions = union_hits(a_captions, b_captions)
