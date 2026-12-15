@@ -88,6 +88,7 @@ def find_hits(reference: str, script: str, n: int = DEFAULT_N) -> List[Dict[str,
     for i in range(len(original) - n + 1):
         positions[tuple(original[i:i + n])].append(i)
     spans: Set[Tuple[int, int]] = set()
+    sources: Dict[Tuple[int, int], List[int]] = {}
     for i in range(len(words) - n + 1):
         for j in positions.get(tuple(words[i:i + n]), ()):
             # A matching predecessor means this alignment was already extended from its start.
@@ -98,6 +99,7 @@ def find_hits(reference: str, script: str, n: int = DEFAULT_N) -> List[Dict[str,
                    and words[i + length] == original[j + length]):
                 length += 1
             spans.add((i, i + length))
+            sources.setdefault((i, i + length), []).append(j)
     hits, furthest = [], 0
     for start, end in sorted(spans, key=lambda span: (span[0], -span[1])):
         # A shorter run inside one already reported comes from another occurrence in the reference.
@@ -108,7 +110,8 @@ def find_hits(reference: str, script: str, n: int = DEFAULT_N) -> List[Dict[str,
         for k in range(start, end):
             pieces.setdefault(lines[k], []).append(words[k])
         hits.append({"line": lines[start], "end_line": lines[end - 1], "words": end - start,
-                     "text": " ".join(words[start:end]), "pieces": [" ".join(p) for p in pieces.values()]})
+                     "text": " ".join(words[start:end]), "pieces": [" ".join(p) for p in pieces.values()],
+                     "start": start, "ref_starts": sources[(start, end)]})
     return hits
 
 
@@ -138,6 +141,106 @@ def allowed(hit: Dict[str, Any], phrases: List[str]) -> bool:
         if i in reachable:
             reachable.update(i + len(p) for p in wanted if words[i:i + len(p)] == p)
     return len(words) in reachable
+
+
+# Where a spoken line can end: any punctuation mark but a comma, or a row break; a kept line
+# stands between two of these (or the text's edges). A comma is not one, so a kept line's words
+# inside another sentence are that sentence's words.
+COMMAS = set(",\u060c\u3001\uff0c\ufe50\ufe51\uff64")
+
+
+def clause_end(c: str) -> bool:
+    category = unicodedata.category(c)
+    return c in "\n|" or (category.startswith("P") and category != "Pc" and c not in COMMAS)
+
+
+def clause_edges(text: str) -> List[Tuple[bool, bool]]:
+    """For each word of `text`, as `normalise` splits it, whether a line can start before it and
+    end after it: a punctuation mark other than a comma, a row break, or the text's own edge."""
+    text = unicodedata.normalize("NFKC", text).translate(QUOTES).lower().replace("'", "")
+    words: List[List[bool]] = []
+    gap_ends, inside = True, False
+    for c in text:
+        if c.isalnum():
+            if not inside:
+                if words and gap_ends:
+                    words[-1][1] = True
+                words.append([gap_ends, False])
+                inside, gap_ends = True, False
+        else:
+            inside = False
+            gap_ends = gap_ends or clause_end(c)
+    if words:
+        words[-1][1] = True
+    return [(a, b) for a, b in words]
+
+
+def kept_speech(hit: Dict[str, Any], phrases: List[str], script: Optional[str] = None,
+                labels: Optional[List[bool]] = None, ref_labels: Optional[List[bool]] = None,
+                n: int = DEFAULT_N) -> bool:
+    """A spoken hit that is the user's kept lines plus fewer than `n` other words beside them.
+
+    A kept line beside a renamed one shares a run that crosses into the renamed line ('try it free
+    today meet'): every place an allowed phrase occurs is taken out, and each run of words left
+    must be shorter than the words rule's own minimum. The phrases are found in the whole
+    `script` the hit came from, so a hit that starts or ends partway into a kept line still has
+    that part taken out; a phrase only part of which is in the script takes nothing out, and so do
+    its words inside another sentence: a kept line starts and ends where a line can. `labels`
+    marks the script's words that are a speaker's label ('Host:'), skipped when a phrase is found, so
+    a kept line split across two labelled rows is still one phrase. A label word in the run counts
+    as nothing only where the reference has a label there too (`ref_labels`, by the reference's
+    words as `find_hits` reads them, at every place the run matches it); where it matches the reference's speech ('She said: "…"'
+    against 'She said …'), it is copied speech and counts."""
+    whole = script is not None and "start" in hit
+    # Without the script, a hit wholly inside a kept line is all that can be told apart.
+    if not whole:
+        return allowed(hit, phrases)
+    wanted = [normalise(p).split() for p in phrases if normalise(p)]
+    if not wanted:
+        return False
+    words = normalise(script).split()
+    offset = hit["start"]
+    edges = clause_edges(script)
+    if len(edges) != len(words):
+        edges = [(True, True)] * len(words)
+    # A run that is all inside one kept line, and stands as a line of its own, is that line.
+    if edges[offset][0] and edges[offset + hit["words"] - 1][1] and allowed(hit, phrases):
+        return True
+    skip = labels if labels is not None and len(labels) == len(words) else [False] * len(words)
+    # A label is not speech only where the reference has a label at the same place; inside the
+    # run that is known word for word, and a label word matching the reference's speech counts.
+    # Where the run matches the reference in more than one place, a label is one in all of them.
+    theirs = ref_labels if ref_labels is not None else []
+    starts = hit.get("ref_starts") or []
+    skip = list(skip)
+    for k in range(hit["words"]):
+        if offset + k < len(skip):
+            skip[offset + k] = (skip[offset + k] and bool(starts)
+                                and all(j + k < len(theirs) and theirs[j + k] for j in starts))
+    spoken = [i for i, label in enumerate(skip) if not label]
+    said = [words[i] for i in spoken]
+    covered = [False] * len(words)
+    for p in wanted:
+        for i in range(len(said) - len(p) + 1):
+            first, last = spoken[i], spoken[i + len(p) - 1]
+            # Only the kept line itself, standing whole, is taken out: the same words inside
+            # another copied sentence ('subscribe now' in 'never miss out, subscribe now or …') are not.
+            if said[i:i + len(p)] == p and edges[first][0] and edges[last][1]:
+                covered[first:last + 1] = [True] * (last + 1 - first)
+    # A label neither counts toward a run of other words nor ends one.
+    covered = [c for c, label in zip(covered[offset:offset + hit["words"]], skip[offset:offset + hit["words"]])
+               if not label]
+    if not any(covered):
+        return False
+    run = 0
+    for flag in covered + [True]:
+        if flag:
+            if run >= n:
+                return False
+            run = 0
+        else:
+            run += 1
+    return True
 
 
 def positive_int(value: str) -> int:

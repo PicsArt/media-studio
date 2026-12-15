@@ -44,8 +44,7 @@ As a look, both halves are one look played at either end of the layer by `role`:
 ```
 
 Each call appends one `looks[]` entry, so the document keeps both by name and an editor can show and
-swap them. `role: in` starts at the layer's start; `role: out` ends exactly at its end, however the
-layer is later trimmed.
+swap them. `role: in` starts at the layer's start; `role: out` ends exactly at its end, however the layer is later trimmed.
 
 As motion presets, `picsart_scene_apply_preset` with `motionPreset:<id>` (iOS `applyMotionPreset`) expands each into ordinary
 keyframes you then own:
@@ -96,8 +95,7 @@ Preset behaviour at a glance (`picsart_scene_capabilities` with `sections: ["mot
 | `glow_pulse` | continuous pulse, does not resolve |
 | `ken_burns` | `media` / `scene_ref` only |
 
-A one-shot beat at a chosen moment — `spring`, `tap_pulse`, `scale_pop` — is a preset only: looks
-hold entrances, exits and loops.
+A one-shot beat at a chosen moment — `spring`, `tap_pulse`, `scale_pop` — is a preset only: looks hold entrances, exits and loops.
 
 ## A settle with overshoot
 
@@ -151,7 +149,7 @@ Painted tree crowns, grass or water (`mesh:auto` with `motion`), a drifting clou
 
 ## Confetti, sparks and snow
 
-Many small copies of one thing are one layer with `particles`: [references/confetti-sparks-snow.md](references/confetti-sparks-snow.md).
+Many small copies of one thing are one layer with `particles`: [references/confetti-sparks-snow.md](references/confetti-sparks-snow.md). Particles that orbit, swirl or move in depth (a ring around a title, a vortex, a galaxy) are a three.js scene, because `particles` throws them only in straight lines: read the `scene-3d-authoring` skill's three.js reference (`picsart_scene_recipe scene-3d-authoring`). Where three.js is not available (validate answers "unsupported executable content"), use `particles` or a turning `repeater`.
 
 ## An arc instead of a straight line
 
@@ -385,8 +383,7 @@ event, then watch whether action, response and reveal read as one causal sequenc
 ## Depth from one camera
 
 Parallax and an exploded stack, built from one camera move rather than per-layer offsets, are in
-[references/depth-from-one-camera.md](references/depth-from-one-camera.md). Read it before giving layers
-different depths.
+[references/depth-from-one-camera.md](references/depth-from-one-camera.md). Read it before giving layers different depths.
 
 ## Moving a group without grouping it
 

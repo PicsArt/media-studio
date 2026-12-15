@@ -1,6 +1,6 @@
 ---
 name: spoken-captions
-description: Put spoken words on screen from the transcript - word-timed captions on the user's own talking footage, and on a cut reel, captions per clip and a few highlight phrases timed to the words they call out, placed with scripts/reel_text.py. Use when a video is watched muted and its speech must be read, or when a short's key lines should land on screen.
+description: Put spoken words on screen from the transcript - word-timed captions on the user's own talking footage, and on a cut reel, captions per clip and a few highlight phrases timed to the words they call out, placed with scripts/reel_text.py. Use when a video is watched muted and its speech must be read, or when a short's key lines should land on screen. Commands /captions-*.
 user-invocable: false
 ---
 
@@ -17,7 +17,7 @@ not heard, a stage direction or a row label.
    skip only when it reports `hasAudio: false`, as the footage-analysis skill says.
 2. Transcribe with `picsart_media_transcribe`:
    - the user's own footage: each source once, as the footage-analysis skill says. Reuse that
-     transcript; never transcribe a cut.
+     transcript for every look and retry, since each call charges credits; never transcribe a cut.
 
 Supply the script as `text` to `picsart_media_transcribe` only when the speech follows it and
 it fits the limit: 800 JSON-encoded UTF-8 bytes, including quotes and escapes. For a longer
@@ -56,6 +56,39 @@ its style an outline and light the word being spoken:
 Read the effect's id and params from `picsart_scene_capabilities` (`effects`) rather than
 from here; this shape passed `picsart_scene_validate` on 2026-10-05. One highlight colour
 for the whole video, the brand's when it has one.
+
+## Caption looks
+
+A look is a finished caption design the scene draws by name (`content.stylePreset`). Unless the
+user named one, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which look, one line each:
+
+- `directors_cut`: each line performed as spoken: plain lines, the stressed words two to five
+  times larger, whispers, shouts and a finale.
+- `pop`: heavy capitals that spring in, a lime pill hopping word to word.
+- `depth`: a small read-along line, with each caption's keyword giant behind the person.
+- `breath`: serif words that grow heavier the louder they are said.
+- `red_pen`, `ink`, `editorial`, `neon`, `comic`, `label_maker`, `tape_97`, `silent_film`,
+  `board`, `swiss_stack`, `decode`, `ransom`, `glass`, `molten`, `dust`, `orbit`: as
+  `picsart_scene_capabilities` (`captions:styles`) describes each.
+
+Then place it:
+
+1. Transcribe as above. Measure the same source with `picsart_media_analyze_audio` and save its
+   `energy.curves.levelDb` to a file. Without one, go on: the marks then come from the words alone;
+   `breath` needs it, so offer another look.
+2. `python3 scripts/caption_looks.py look.json`, with
+   `{"look": "pop", "transcript": "transcript.json", "level": {"curve": "level.json", "frameRateHz": 50}}`
+   (`frameRateHz` from the same result). It groups the words the way the look reads them and marks
+   each caption's tone, stressed words and, for the looks that perform them, its role, from how it
+   was said; the word times stay as measured. For `depth` and `orbit` add `"footage"`: the video
+   layer as the scene holds it, so the keyword (the ring's back half) stands behind the person in
+   the export too. It prints `layers`: add each over the footage with `picsart_scene_patch`, in order, and
+   tell the user its `notes`. A `captions_unmapped_tag` warning on these layers is expected (that
+   look draws the line plain); leave it.
+3. Where you cannot run commands, place `{"kind": "captions", "stylePreset": "<look>", transcript,
+   timeOffset}` as in "Captions on a voice-over": the look draws without the voice's marks, and
+   `orbit` stands behind the person only in the Apple apps (say so). Not `depth` or `breath`: they
+   need the script, so offer another look.
 
 ## Words on a cut reel
 

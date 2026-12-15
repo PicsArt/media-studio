@@ -19,8 +19,10 @@ Two laws:
 
 **What it can rebuild today: flat-background motion graphics** (app and product promos: cards,
 bars, chips, chat, grids) **and illustrated templates** (photo or clip slots dressed with stickers,
-doodles and cut-out shapes). Live action, kinetic typography, particles, 3D and character animation
-are out of reach. Say so before building, rather than deliver a plausible-looking wrong recreation.
+doodles and cut-out shapes). As motion, live action, kinetic typography, particles, 3D and character
+animation are out of reach. Say so before building, rather than deliver a plausible-looking wrong
+recreation. Live action shown inside a layout, or under its graphics, is a content slot: the layout is rebuilt here and the
+footage in it comes from the user, or the slot takes a stand-in as recreate-video says.
 
 The tools here read only a hosted reference. Frames you grabbed yourself carry no reliable times, so
 nothing is timed from them.
@@ -30,17 +32,24 @@ Read this before you need it:
 | File | Read it before you… |
 |---|---|
 | `references/seams.md` | plan more than one fragment, or join fragments into one scene |
+| `references/slot-census.md` | write the fragment plan: what each slot, insert, seam, caption and end card does |
+| `references/whole-clip-diff.md` | show the user any draft: the whole clip against the reference, second by second |
 
 ## The loop
 
 1. **Split the reference.** `picsart_media_segment_shots` with the `source` and the window `t0`/`t1`
    returns fragments, each a `hold` (one arrangement holds still) or a `transition` (it changes),
-   with a `suggestedStep`: how densely to look at it. Look at a still either side of every boundary
+   with a `suggestedStep`: how densely to look at it. When a window exceeds the measurement limit,
+   the error names the limit when it can: split the reference into windows under it, one call
+   each started together, and treat each seam between windows as a boundary to check. Look at a still either side of every boundary
    with `picsart_media_video_stills`: merge a boundary where nothing visibly changes, split a slow
    change it missed. A transition is real content and needs the densest work, never a gap to skip.
    Name each fragment by what happens in it ("the hero card shrinks and docks onto the input bar",
    never "fragment 3"), and work them in timeline order.
    Study the reference at its full frame rate: stills of every frame of the window, not a coarse contact sheet. A sheet at 3 fps hides the in-betweens, the drawing's timing (on ones, twos or fours) and any line boil, so it cannot say how the motion is drawn. Survey the whole reference this way before matching any part of it.
+   **The survey is a gate.** No fragment is built until each fragment's beat table (step 3), the
+   slot census (`references/slot-census.md`) and the sound census (step 2) are written in the
+   project record (recreate-video's `recreation.md`). A contact sheet never stands in for them.
 2. **Take the census.** Stills of the fragment at its `suggestedStep`. List everything that is
    there, not only what moves: each element's box, its fill or accent colour, its text, its corner
    radius. Motion checks cannot see a missing icon, a wrong accent or absent text, and those are the
@@ -50,6 +59,14 @@ Read this before you need it:
    - **its first and last visible time**, read on stills either side, not guessed from the motion;
    - **what it is tied to**: the container it moves with, or the element that drives its reveal;
    - **the sound** it lands on, when one lands with it.
+
+   **The sound census.** Once for the whole window, beside the slot census:
+   `picsart_media_analyze_audio` on the reference with `include` `["onsets", "energy"]`. List every SFX hit, whoosh, click and riser with its time and
+   the beat it lands on, read from the onsets and checked by ear. Then the music's level under
+   speech against its level between lines: the dip, measured once, as *Match a reference's dip*
+   in the `background-music` skill says when it is among your skills; that one number lays the bed.
+   Write both in the project record with the beat tables. A beat that lands on a hit is timed to
+   the hit.
 3. **Measure every beat** on its route (below) with the motion-tracking-from-video skill, and write the **measured beat table**
    before you build any motion: per beat, its start and end time, its start and end extent
    (position, scale, rotation), and the tracking result each number came from. A beat with no row is
@@ -133,5 +150,9 @@ window. Each check answers one question, and none of them alone says the fragmen
   of the box around it. Break lines yourself with `\n`.
 - **A frame at exactly the scene's duration renders black.** Take stills strictly inside it.
 - **The same media URL may fill two boxes as it is.** Never make it unique per use.
+- **Look at the diffs yourself before building on a subagent's measurements.** A subagent's
+  summary is a claim, not a measurement. Before you build the next fragment on its work, or call its
+  fragment done, run `picsart_media_inventory_diff` and `picsart_media_flow_diff` on that fragment
+  in the main thread and read their findings yourself.
 - **Keep what you measured**: the fragment plan, the beat tables, the tracking results and the
   checks, so the user can see what you saw.
