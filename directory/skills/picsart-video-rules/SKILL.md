@@ -69,7 +69,7 @@ runs out, so to render several exports at once, start each with the default and 
 
 ## Asking
 
-1. **Read before you ask.** Read their message, their file and the project record first. Never ask what they said or what you can see, and say it back instead: "Reels, so
+1. **Read before you ask.** Read their message, their file and the project record first. Never ask what they said (a board's note too) or what you can see, and say it back instead: "Reels, so
    9:16."
 2. **One field per question, the recommended answer first.** Put the reason in each option's own
    line: what it changes in the video. Every option must lead to a visibly different result.
@@ -147,13 +147,13 @@ The track's after-watch questions are for the cold watch, never the user.
 Once the user replies, say what viewers missed, what the critics
 found and the notes' lines.
 
-Then end the turn. The editor is free and renders nothing. The user answers in one of three ways:
+Then end the turn. The editor is free and renders nothing. The user answers in one of three ways (never say Accept or Submit):
 
-- **Accept** in the editor, with nothing edited or commented: the reply's `verdict` is `approved`.
+- **Approve** in the editor, with nothing edited or commented: the reply's `verdict` is `approved`.
   That is the approval.
-- **In chat**, saying it is ready: that message is the approval. Where the editor has no Accept
+- **In chat**, saying it is ready: that message is the approval. Where the editor has no Approve
   button, this is the only way to approve.
-- **Submit** in the editor, after editing or commenting: the reply's `verdict` is `needs_changes`,
+- **Send edits and notes** in the editor, after editing or commenting: the reply's `verdict` is `needs_changes`,
   with `edited`, `documentUrl`, `comments`, `timelineComments` and `duration`.
 
 The reply names their scene by `documentUrl`, a hosted copy of it as they left it. Give that URL
@@ -363,6 +363,7 @@ The live scene is the preview. Export only:
 ## Evaluation
 
 Check your own work before the user sees it, as the `quality-review` skill says. At most two fix rounds. After that, go on and tell the user plainly what is still weak. A turn never ends with nothing to show.
+
 
 ## Voice
 
