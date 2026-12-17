@@ -23,7 +23,7 @@ user to repeat, re-click, describe or paste it. Only if neither carries it, say 
 ASK the one thing you need, with the options the board offered. A board's first tool result is a
 preview, never an approval.
 
-The editor's approval comes as its `approved` verdict (the Accept button) or as a chat message.
+The editor's approval comes as its `approved` verdict (the Approve button) or as a chat message.
 
 ## Work to read before a question
 

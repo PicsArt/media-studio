@@ -82,6 +82,10 @@ Too tight on a compressed source and the keyframes chase codec noise.
 
 ## Choosing targets
 
+When a filmed hand touches, picks up or carries a graphic, read
+[Hand contact](references/hand-contact.md) before choosing targets. The user's performance
+determines where contact happens, even when another take supplies the reference motion.
+
 - **Start where the object is solid.** During a fade-in its features are weak, the track dies on
   the first frame and freezes. Start `t0` once it is fully opaque.
 - **A tight box inside the object's face.** A box over a tilted card in a stack catches its
