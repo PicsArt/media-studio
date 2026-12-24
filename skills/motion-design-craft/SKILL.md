@@ -185,7 +185,7 @@ a visible bug. They hold for any motion, in any scene.
   scale over the hold — or ambient motion (`float`, `breathe`), so the frame stays alive without
   drawing the eye. This is not padding: the hold's length still comes from its content.
 - **Time is a design tool.** Compress what repeats, play at real speed what must be believed (a
-  generation finishing, a real result), slow down what must be read. A starting speed map for
+  render finishing, a real result), slow down what must be read. A starting speed map for
   footage: typing and waiting at 2–3×, a fast-forward through repetitive content at up to 3×, the
   payoff at 1–1.5×, and a moment the viewer must dwell on slowed to 0.3–0.5×.
 - **Procedural secondary motion.** For continuous ambient movement (sway, bob, flicker), use an
@@ -206,7 +206,7 @@ a visible bug. They hold for any motion, in any scene.
   appears; frame out internal names, emails, tokens and other people's data. When a frame can't
   avoid them, cover them with a rectangle in the UI's background colour, locked to the recording's
   transform so it moves with it.
-- **Patterns** for type-on over a real screenshot, prompt cards, insets, a phone-frame pop and
+- **Patterns** for type-on over a real screenshot, text cards, insets, a phone-frame pop and
   ambient depth: *Tutorial and screen-recording patterns* in
   [`references/MOTION-PATTERNS.md`](references/MOTION-PATTERNS.md).
 
@@ -239,7 +239,7 @@ describes. For each pair A→B:
 
 0. **Propose first — don't ask up front.** Author the best role×energy suggestion for the pair
    (steps 1–4 below) and show it as a proposal; the designer then reacts with what to change. A
-   rendered proposal is a better prompt than a blank "how do you want this to move?" question.
+   rendered proposal is a better starting request than a blank "how do you want this to move?" question.
    (If the designer *has* stated an idea, author that instead — never impose your proposal over a
    stated one.)
 1. **Per element in A** — choose its motion by **role and the film's energy** (the vocabulary in
@@ -273,7 +273,7 @@ Each edit is a `patch_scene` → a new `sceneRef`. Read the `scene_editor_feedba
 
 - `primary` and `related` also take a root layer id or a joint (a `vec2` parameter's name), not only a parameter name. Names must be exact ids; an unknown one is silently ignored.
 - `title` names what is tuned; `note` is at most 120 characters, in the user's language.
-- Nothing arrives until the user presses Accept; there is no close event. No `scene_tuner_feedback` means no change: keep the scene as it was and claim none.
+- Nothing arrives until the user saves their tuning; there is no close event. No `scene_tuner_feedback` means no change: keep the scene as it was and claim none.
 - Say which way in the `note`, never "left" alone: name the screen side or edge (on `rig-humanoid-front`, `+x` is the figure's left, the viewer's right).
 - Hand over the pair that moves together: a title and its subtitle are two layers; declare both positions (or parent one to the other) or the second stays behind.
 - Where the tool is not offered (`hiddenFrom: google`), keep iterating by chat.

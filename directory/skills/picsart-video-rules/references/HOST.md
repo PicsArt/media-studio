@@ -23,7 +23,7 @@ user to repeat, re-click, describe or paste it. Only if neither carries it, say 
 ASK the one thing you need, with the options the board offered. A board's first tool result is a
 preview, never an approval.
 
-The editor's approval comes as its `approved` verdict (the Accept button) or as a chat message.
+The editor's approval comes as its `approved` verdict (the Approve button) or as a chat message.
 
 ## Work to read before a question
 
@@ -73,7 +73,7 @@ Each review runs with a fresh reviewer that has not seen the work. When an agent
 names is in your list of agents (`critic-roots`, `critic-radical`, `critic-interface`,
 `critic-story`, `critic-growth`, `critic-art`, `challenger` or `qc-inspector`; a plugin's name may
 come before a colon, as `picsart:critic-art`), start it with the `Agent` tool by that name, and start the
-six critics in one message so they run in parallel. Each prompt holds only the inputs the
+six critics in one message so they run in parallel. Each instruction holds only the inputs the
 quality-review skill names, as file paths in the session's scratch directory or as links. Each
 agent returns its JSON note. When no agent has that name, run each from its brief in the
 quality-review skill, `references/agent-<name>.md`, as the quality-review skill says.

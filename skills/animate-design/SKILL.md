@@ -1,6 +1,6 @@
 ---
 name: animate-design
-description: Turn a Figma design or the user's own assets (photos, logos, screens, frames) into a motion-designed video - an animated ad, promo or reel - or add designed motion, a title card or a logo reveal to a video that exists. Use to animate a design or bring static material to life. Commands /animated-ad, /logo-reveal, /saas-animation, /presentation-animation. Not for cutting the user's footage into an edit or generating footage from a text idea.
+description: Turn a Figma design or the user's own assets (photos, logos, screens, frames) into a motion-designed video - an animated ad, promo or reel - or add designed motion, a title card or a logo reveal to a video that exists. Use to animate a design or bring static material to life. Commands /animated-ad, /logo-reveal, /saas-animation, /presentation-animation. Not for cutting the user's own footage into an edit.
 metadata:
   owner: motion-designer
   uses: design-layer-import, motion-design-craft, resting-frame-rules, figma-storyboard-animation, motion-intent, motion-pattern-library, scene-animation-reference, scene-3d-authoring, custom-transitions, app-ui-animation, photo-slideshow, asset-audit, motion-review, quick-merge-and-export, scene-template-remix, large-scene-assembly, linked-element-motion, motion-scene-continuity
@@ -36,7 +36,7 @@ credit amount you did not expect, tell the designer plainly.
 
 **About the "writes" / "charged" badge on `export` / `contact_sheet`.** Both dispatch a real GPU
 render and leave a Drive-saved file, so they carry a *behavioral* annotation (`readOnlyHint:
-false`, artifact-producing) that a connector UI or permission prompt may surface as "writes" /
+false`, artifact-producing) that a connector UI or permission dialog may surface as "writes" /
 "charged." That flag describes behavior (a file is written), not a credit price; these tools
 currently cost no credits. If the host shows a charge, mention it plainly. Still author with care: a render costs *time* even when it costs nothing, so
 decide on the panel's free previews and render the export when the reel is worth rendering.
@@ -66,6 +66,7 @@ step**, not "if you happen to need it":
 | a render/preview looks wrong or a tool errors | `references/MOTION-TROUBLESHOOTING.md` |
 | write the first keyframe / nested comp / zoom math / opacity from Figma | `references/ENGINE-GOTCHAS.md` — silent-bug rules (local clocks, sRGB→linear opacity, fixed-point zoom) |
 | fetch anything from a Figma file | `references/figma-context.md` — this skill's; frame index once, full tree per pair, state not context |
+| pick the look when the user brings none (stage 0b) | `references/style-pick.md` — this skill's; when the picker runs, the board, the answer, and how the recipe drives the build |
 | work from uploaded assets with no motion described, or choose part-by-part vs whole | `references/asset-routes.md` — this skill's; propose mode and the working-mode offer |
 | compose any frame (Stage 2) | `references/stage-2-compose.md` — this skill's; live layers, hosting/CSP, fonts, alignment, duration, preview per frame |
 | author Stage 3 motion | `references/motion-vocabulary.md` — this skill's; the per-element vocabulary and craft rules |
@@ -142,6 +143,19 @@ Drive video and ask to use it ("take the video we rendered yesterday", "use the 
 Drive"), then using it is honoring their instruction, not a shortcut — fetch that video and do
 what they asked with it. The rule bans *you* reaching for a prior render on your own initiative;
 it never overrides an explicit user request.
+
+## 0b. The style — only when the user brings no look
+
+This step runs when visual-styles is among your skills; without it, skip it and build in the brief's look.
+A Figma design, slides, a brand kit or brand guidelines, or a style the request names is the look: no picker, and a
+named style is taken as asked. Otherwise, right after triage and before any concept or compose, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the look in
+`picsart_scene_picker` with `source: { catalog: "motion-design-styles", order, recommended }` and `selection: "one"`:
+4 to 6 ids ranked for the job (an ad, a logo reveal, a SaaS promo, a presentation), the top-ranked one the default on
+a skip. Then end the turn. Use any note left in the picker without asking again.
+Read `references/style-pick.md` before opening the picker. After the pick, follow its **After the pick** steps
+before planning concepts. Match the chosen label in visual-styles' `references/style-index.md`, read only
+that recipe and check the selected `previewUrl` and any `sceneUrl`. Fit the signature motion and layout
+to the user's media count, mix and timing.
 
 ## Assets in — propose mode and working mode
 
@@ -326,6 +340,7 @@ You may write your own message in the same style if it fits better, e.g. naming 
 
 | Stage | Does | Skill | Gate to clear |
 |---|---|---|---|
+| 0b · Style | no look of the user's own → they pick a motion design style; its preview, available scene and recipe guide the build | `visual-styles` | a style picked (or the default on a skip), or the user's own look kept |
 | 1 · Import | Figma design → each frame's **layer tree** (elements + transforms + assets); matched elements tagged; format set | `design-layer-import` | every animatable layer has an asset/content + transform; matched elements tagged; format set |
 | 2 · Compose | rebuild each frame as a **layered scene** (elements placed by transform), verified to match the design | this skill | each composed frame `validate`s clean **and** renders matching its design closely (list any differences) |
 | 3 · Motion (interactive) | author real motion **one pair at a time** — per-element animation + matched-element smart-animate for frames A→B | `motion-design-craft`, `resting-frame-rules` | **every pair** approved on a moving preview, not a still |
@@ -337,6 +352,7 @@ The same stages as a flow, with the interaction each one opens and every skill i
 | Stage | Gate | Skills |
 |---|---|---|
 | 0. Triage | ASK | photo-slideshow, app-ui-animation, motion-intent |
+| 0b. The style (no look of the user's own) | ASK | visual-styles |
 | 1. Import | — | design-layer-import, figma-storyboard-animation |
 | 2. Compose | — | figma-storyboard-animation, scene-template-remix, large-scene-assembly |
 | 3. Motion | REVIEW | motion-design-craft, resting-frame-rules, motion-intent, motion-pattern-library, scene-animation-reference, custom-transitions, linked-element-motion, motion-scene-continuity |
@@ -475,7 +491,7 @@ screen):
 2. **Propose the motion — author it, don't ask first.** Lead with the best role×energy /
    principle-based suggestion for the pair: each element's entrance/continuous motion **and** the
    matched-element smart-animate carrying shared layers A→B. A rendered proposal on screen is a far
-   better prompt than a blank *"how do you want this to move?"* — so author, then show. (If the
+   better starting request than a blank *"how do you want this to move?"* — so author, then show. (If the
    designer *has* stated an idea, author that instead — never impose your proposal over a stated one.)
 3. **Show it moving, framed as a proposal** — open `picsart_scene_editor` **on the whole scene
    built so far** (titled for this pair) to play the motion in context (or export the whole reel):

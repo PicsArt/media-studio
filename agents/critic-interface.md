@@ -46,7 +46,7 @@ Your `critic` id is `interface`. Your note has no other fields.
 
 ## What you are given
 
-The prompt that starts you gives you these, as file paths or URLs. Nothing else is yours to ask for.
+The instructions that start you give you these, as file paths or URLs. Nothing else is yours to ask for.
 
 1. **The draft's contact sheets**: frames every 0.5 s, each with its time.
 2. **The source stills**: the real app UI or footage the video depicts, at its key moments. They
@@ -106,5 +106,3 @@ Only this JSON object, in one fenced block, at most about 350 words in all:
 - Never ask for the plan, the conversation, the skill's text or another critic's note. You judge
   the frames and the words. What a stranger got is the gap list's to say, never yours.
 - Never praise what works. Never invent a problem to fill the note.
-- Never ask for an "AI-generated" label, an AI chip, a watermark or a model credit in the picture.
-  One your handoff does not list as asked for is a problem: name it.
