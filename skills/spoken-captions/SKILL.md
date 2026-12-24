@@ -11,6 +11,7 @@ instead uses explicitly estimated script timings from its approved script. **Nev
 rewrite the word times.** A caption carries only what is said: never a speaker's name the viewer has
 not heard, a stage direction or a row label.
 
+
 ## The transcript
 
 1. **Probe before you transcribe.** Check `hasAudio` from `picsart_media_probe` first, and

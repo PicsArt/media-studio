@@ -84,8 +84,8 @@ its own.
 shot order, shot lengths) are locked, and its script too when the reference is theirs (above): only what the user named changes (a
 name, the language, the brand, swapped as stage 1e says).
 Write the lock list into the project record before any build, with
-what the user unlocked. A length note from a prompt compiler, a model or
-the user's last try (a minimum or maximum line length) never changes a line on its own: do not pad,
+what the user unlocked.
+A length note from a tool or the user's last try (a minimum or maximum line length) never changes a line on its own: do not pad,
 merge, group into one take, reword, speed up or slow down a line, or stretch a take or a shot, to
 meet it. Say back the note and the lines it hits, with the choices (their own
 wording, a line left as it is), as above. Any other change, however

@@ -47,7 +47,7 @@ buttons for them. Never before delivery: a draft or a preview export is not a fi
    browser and the platform refuses to sign up there (TikTok asks for its app), say they can open
    the link the panel shows under its rows in their usual browser; the panel still sees them finish.
 3. **The preview, one per post.** Call `picsart_social_post_preview` with the video's or images'
-   URLs in `media`, exactly as the export or generation returned them, the `platforms`, and a `caption`: the post copy
+   URLs in `media`, exactly as the export returned them, the `platforms`, and a `caption`: the post copy
    the use case wrote, with a campaign's mandatory lines and handles character for character.
    Several videos are several previews, in the order the user chose them. A date or time the user
    named goes in `scheduledFor` with their `timezone`; otherwise leave both out, and the preview

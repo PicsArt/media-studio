@@ -84,6 +84,10 @@ Too tight on a compressed source and the keyframes chase codec noise.
 
 ## Choosing targets
 
+When a filmed hand touches, picks up or carries a graphic, read
+[Hand contact](references/hand-contact.md) before choosing targets. The user's performance
+determines where contact happens, even when another take supplies the reference motion.
+
 - **Start where the object is solid.** During a fade-in its features are weak, the track dies on
   the first frame and freezes. Start `t0` once it is fully opaque.
 - **A tight box inside the object's face.** A box over a tilted card in a stack catches its
@@ -254,6 +258,8 @@ Both tracks are read at every sample time of either, over the time both cover. F
 
 The move passes on `moveDev`, within the threshold the use case sets. The placement is the layout:
 report it, and fix it when the layout should match.
+For a held graphic, also check where its grip meets the fingers in the render. Removing
+`startOffset` hides a constant gap, even when `moveDev` is zero.
 `picsart_media_track_motion_diff` gives the raw `maxDev`, `meanDev` and `worstT` for the same pair. A number replaces "it looks about right".
 
 **Then check the feel.** A linear move can satisfy the position check against one that eases. Compare

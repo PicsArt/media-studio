@@ -69,7 +69,7 @@ runs out, so to render several exports at once, start each with the default and 
 
 ## Asking
 
-1. **Read before you ask.** Read their message, their file and the project record first. Never ask what they said or what you can see, and say it back instead: "Reels, so
+1. **Read before you ask.** Read their message, their file and the project record first. Never ask what they said (a board's note too) or what you can see, and say it back instead: "Reels, so
    9:16."
 2. **One field per question, the recommended answer first.** Put the reason in each option's own
    line: what it changes in the video. Every option must lead to a visibly different result.
@@ -91,9 +91,11 @@ runs out, so to render several exports at once, start each with the default and 
    or a first video), what the user judges each round, and what costs. Say it back each round.
 10. **Revise only what was named.** A comment changes what it points at. After three rounds on one
     point, ask what causes the misses (look, pace, words) instead of patching.
-11. **A note stays open until a version fixes it.** Keep each note verbatim in `notes` with its frame or time and status: `open`, `fixed in vN`, or `deferred to <step>` (its gate fails while open). With each version's SHOW or REVIEW (beside a board too), one line per note not fixed earlier, and why (a draft that opens cold: none before their reply); "next generation will fix it" fixes nothing. Before the export that delivers (not a check's), name open and deferred notes and ask: fix or ship? A general note is a standing decision. A changed goal: reread the use case.
+11. **A note stays open until a version fixes it.** Keep each note verbatim in `notes` with its frame or time and status: `open`, `fixed in vN`, or `deferred to <step>` (its gate fails while open). With each version's SHOW or REVIEW (beside a board too), one line per note not fixed earlier, and why (a draft that opens cold: none before their reply); "the next version will fix it" fixes nothing. Before the export that delivers (not a check's), name open and deferred notes and ask: fix or ship? A general note is a standing decision. A changed goal: reread the use case.
 12. **A closed choice goes through `picsart_ask` where the host's ASK names it; elsewhere that ASK wins.** Before calling it absent, look it up in your tool list or by tool search: a host can defer or prefix it. Plain chat only if that lookup finds nothing, a call errors or the card cannot show; never a first choice, never on assumption. A step's questions share one call: the first in `question`, the rest in `next` (up to five in all), each with its `options`. Questions a use case asks in separate turns stay separate; one that needs an answer waits for it. One `picsart_ask` panel a turn, nothing beside it (a host's own ASK keeps its rules); no second until it is answered or the user drops or replaces it in chat. A version 1 answer covers only the first: ask the rest.
-13. **A lookup draws nothing.** Read what the user already has (saved characters, library entries, Drive files) silently, before asking: with a data-only tool (`picsart_asset_list`, `picsart_scene_library_list`), or through the board that follows. A browse widget (`picsart_drive_list`, the Assets panel) has no confirm button: never open it for a lookup or as a choice, only when the user asks to browse, and what they open there is context, not an answer. **A result is never shown in the Assets panel:** after a generation, an edit or an export, the picture, video or audio is shown as SHOW says, and `picsart_asset_show` is not called, even though the file is saved there. A choice goes through a board with a confirm button (`picsart_ask`, the cast board, `picsart_scene_picker`, the upload board, any model or effect chooser). **No character step without a character:** a plan with none (a product promo, an explainer with no presenter, a scenery or object story) never opens the cast board or a library widget and never looks characters up.
+13. **A lookup draws nothing.** Read what the user already has (saved characters, library entries, Drive files) silently, before asking: with a data-only tool (`picsart_asset_list`, `picsart_scene_library_list`), or through the board that follows. A browse widget (`picsart_drive_list`, the Assets panel) has no confirm button: never open it for a lookup or as a choice, only when the user asks to browse, and what they open there is context, not an answer.
+    **A result is never shown in the Assets panel:** after an edit or an export, the picture, video or audio is shown as SHOW says, and `picsart_asset_show` is not called, even though the file is saved there.
+    A choice goes through a board with a confirm button (`picsart_ask`, the cast board, `picsart_scene_picker`, the upload board, any model or effect chooser). **No character step without a character:** a plan with none (a product promo, an explainer with no presenter, a scenery or object story) never opens the cast board or a library widget and never looks characters up.
 
 ## The project record
 
@@ -113,7 +115,7 @@ In unattended pace the record also keeps `pace: "unattended"` and two more lists
     "options": [{ "label": "The phone close-up", "effect": "the stake reads in 1 s" }],
     "recommended": 0, "assumed": 0, "blocking": false, "dependsOnIt": ["5c"], "answer": null }],
   "pendingReviews": [{ "id": "r-02", "stage": "5e", "what": "the draft cut", "link": "<editor or file URL>", "approval": null }],
-  "pendingSpends":  [{ "id": "s-03", "stage": "read", "what": "3 recordings, one batch", "quote": 14, "consent": null }] }
+  "pendingSpends":  [{ "id": "s-03", "stage": "batch", "what": "8 takes, one batch", "quote": 14, "consent": null }] }
 ```
 
 **A summary is not the rules.** When work resumes from a summary, read
@@ -127,7 +129,7 @@ stages and gates.
 | **ASK** | The user must choose | One decision per question: 2–4 options, the recommended one first, each option saying what it changes. Never make the user type an answer you have already listed. How to ask is under Asking; ask it as ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) |
 | **REVIEW** | The user must see the work before it is final | Open the scene in `picsart_scene_editor` and wait |
 | **SHOW** | Media is ready | Show it as `references/HOST.md` says |
-| **SPEND** | A call charges credits | Quote it, then get an explicit yes, unless a spend limit the user stated covers it. Ask it as SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote gives (credits, or US dollars for an API balance) ("About 40 credits. Go ahead?"), with no balance read before it, or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; one quote and one ask per stage, never the whole job before its first stage, so one yes covers the stage as quoted (a higher requote asks again); a cap you propose is worded as yours ("I suggest a cap of N"), never as the user's limit; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this stage" / "No", N being the stage total; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with the question tool `references/HOST.md` puts first for your host, where it names one, with those options; otherwise, with those options, on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, else `picsart_ask`; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". A yes on a `picsart_ask` panel to the quote it carries is the user's own yes: "Answer: Yes, go ahead", "Answer: Yes, up to N credits for this stage", or an option the panel offered with its price, or with its charge said to be unknown until it runs, which approves that option's quote or disclosed charge; call the charged tool in that same turn and never ask for it again in chat. "No", or any other answer, is not a yes: nothing is charged, and no spend limit overrides it. Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it: a limit you proposed is a working budget, so ask to extend it with what is spent and what the rest costs, from the quotes and running total in this conversation, no file needed; a cap in the user's own words is firm: even when nothing fits inside it, ask with that same tool (what fits, if anything / raise the cap / stop), never a typed list. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) |
+| **SPEND** | A call charges credits | Quote it, then get an explicit yes, unless a spend limit the user stated covers it. Ask it as SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote gives (credits, or US dollars for an API balance) ("About 40 credits. Go ahead?"), with no balance read before it, or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; one quote and one ask per stage, never the whole job before its first stage, so one yes covers the stage as quoted (a higher requote asks again); a cap you propose is worded as yours ("I suggest a cap of N"), never as the user's limit; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this stage" / "No", N being the stage total; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with the question tool `references/HOST.md` puts first for your host, where it names one, with those options; otherwise, on ChatGPT and Codex as plain chat text, the question and those options numbered in one message, answered by the user's typed reply, never with `picsart_ask` or a choice tool, since ChatGPT takes no answer an app sends for the user as consent to spend; with those options on any other host with its own question tool, such as AskUserQuestion, else `picsart_ask`, found as picsart-video-rules says; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Off ChatGPT and Codex, a yes on a `picsart_ask` panel to the quote it carries is the user's own yes: "Answer: Yes, go ahead", "Answer: Yes, up to N credits for this stage", or an option the panel offered with its price, or with its charge said to be unknown until it runs, which approves that option's quote or disclosed charge; call the charged tool in that same turn and never ask for it again in chat. On ChatGPT and Codex the user's typed yes approves it the same way. "No", or any other answer, is not a yes: nothing is charged, and no spend limit overrides it. Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it: a limit you proposed is a working budget, so ask to extend it with what is spent and what the rest costs, from the quotes and running total in this conversation, no file needed; a cap in the user's own words is firm: even when nothing fits inside it, ask the way the quote was asked (what fits, if anything / raise the cap / stop), never a typed list where a question tool asked it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) |
 | **DELIVER** | The work is approved | Export once; SHOW it with its facts |
 
 ### REVIEW
@@ -147,13 +149,13 @@ The track's after-watch questions are for the cold watch, never the user.
 Once the user replies, say what viewers missed, what the critics
 found and the notes' lines.
 
-Then end the turn. The editor is free and renders nothing. The user answers in one of three ways:
+Then end the turn. The editor is free and renders nothing. The user answers in one of three ways (never say Accept or Submit):
 
-- **Accept** in the editor, with nothing edited or commented: the reply's `verdict` is `approved`.
+- **Approve** in the editor, with nothing edited or commented: the reply's `verdict` is `approved`.
   That is the approval.
-- **In chat**, saying it is ready: that message is the approval. Where the editor has no Accept
+- **In chat**, saying it is ready: that message is the approval. Where the editor has no Approve
   button, this is the only way to approve.
-- **Submit** in the editor, after editing or commenting: the reply's `verdict` is `needs_changes`,
+- **Send edits and notes** in the editor, after editing or commenting: the reply's `verdict` is `needs_changes`,
   with `edited`, `documentUrl`, `comments`, `timelineComments` and `duration`.
 
 The reply names their scene by `documentUrl`, a hosted copy of it as they left it. Give that URL
@@ -166,11 +168,11 @@ On `needs_changes`:
 - `edited: true` means their scene replaces yours. Make further changes to theirs.
 - Each of `comments` is a pin on the picture, with its `instruction` and the moment it is about.
   Each of `timelineComments` is a marked stretch, with its `text` and its `start` and `end`. Apply
-  each one there, check again, and open the editor again.
-- Each of `plannedShots` is a shot they added with Add shot, with what should happen in it: make it
-  as the use case makes its other shots, put it in its slot, and open the editor again.
-- If all three are absent, their edits are the whole answer: never ask what they meant. Check their
-  scene and open the editor again on it.
+  each one there, check again, and reopen the editor.
+- Each of `plannedShots` is a shot they added with Add shot, with what should happen in it: make it like the other shots, in its slot, and reopen the editor.
+- `captions`: follow its instruction.
+- If none of these came, their edits are the whole answer: never ask what they meant. Check their
+  scene and reopen the editor.
 - The reply carries no video. Never say anything was rendered or saved because of it.
 
 ### Every scene animation is reviewed in the editor
@@ -178,8 +180,7 @@ Every scene animation a flow shows the user for review opens in `picsart_scene_e
 defects on frames: a rough cut, each shot, a character's test render, a revision, and the final review before the
 export. A preview video, an exported draft or a contact sheet is never a substitute for it: they are your checks, and
 the pins are the user's. After you fix the pins, open the editor again on the new version and say which pins you
-addressed (by what each one pointed at) and which you did not, and why. Where the host cannot draw the editor, the
-fallback in `references/HOST.md` (a draft preview export) still applies.
+addressed (by what each one pointed at) and which you did not, and why. Where the host cannot draw the editor, the fallback in `references/HOST.md` (a draft preview export) still applies.
 
 On approval at the use case's last review, DELIVER the latest document: theirs if they edited it,
 otherwise yours. An approval at an earlier review (a cut before its music, one transition of
@@ -192,7 +193,7 @@ user makes it. Build 2–6 candidates and ASK with `picsart_scene_picker`: one e
 candidate, with its document as `scene` (or the URL it is hosted at) and, when you have one, a
 rendered `previewUrl`. Give each a `label` in the user's terms ("warm
 sunset", "bold title, fast cut"), never an id, a preset name or a tool word. Never choose for
-them, and never describe the options in text instead. Offer 2–6 candidates you build. For a catalogue board, `source` fills the cards. For explicit style tiles, offer every row with its `previewUrl` and the `category` chip named in the use case’s index column (else `Other styles`). Mark 4 to 6 cards `recommended` and keep chip-table order, `Other styles` last. A board with no `recommended` card opens on its first category; there is no "All" chip.
+them, and never describe the options in text instead. For a catalogue board, `source` fills the cards. For explicit style tiles, offer every row with its `previewUrl` and the `category` chip named in the use case’s index column (else `Other styles`). Mark 4 to 6 cards `recommended` and keep chip-table order, `Other styles` last. A board with no `recommended` card opens on its first category; there is no "All" chip.
 
 The reply's `selected` lists the cards they kept, by the `id` you gave (or `scene-<n>`) and its
 `label`. Continue from exactly those, with the documents you passed in, and tell the user in one
@@ -216,7 +217,7 @@ analysis required by the step, applying the same pricing rule. Before a charged 
    or, with no quote, that it charges and the amount is not known in advance.
 3. **A request with no spend limit is not a yes; a stated spend limit covers spends within it.**
    - **Without a spend limit**, call only after an explicit yes. A yes covers what was quoted, once.
-     Running it again, or anything new, needs a new yes.
+     A re-run, or anything new, needs a new yes.
    - **A spend limit is only explicit words about spending**: N credits, an amount of money, or an
      explicit no-limit ("as much as needed", "no limit on credits"). "Go ahead", "make it great",
      "sure", "do it", or a yes to one quote never set one. Never infer a spend limit.
@@ -224,7 +225,7 @@ analysis required by the step, applying the same pricing rule. Before a charged 
      amount of money is asked once, to restate it in credits. Never guess a rate.
    - **A spoken number you cannot read cleanly is not a spend limit.** Say back what you heard and
      ask.
-   - **Within the limit, nothing is asked.** Every call it covers runs without a question, re-runs
+   - **Within the limit, nothing is asked.** Covered calls run without a question, re-runs
      included. Still quote it in one line ("About 8 credits; 12 of 20 left after
      this"), call it, then say what it spent and what remains. Keep a running total, failed and
      re-rolled calls included.
@@ -313,8 +314,8 @@ that reads the record later. Nothing in it removes a safeguard; it changes where
 - Asset URLs are opaque handles. Show them to the user as links and give them back into tools
   exactly as returned. Never read a hostname, a path or a query string as meaning anything.
 - Never open, download or fetch a video or audio URL yourself: the tools read it. An image is the
-  one exception. To look at one yourself (a still sheet, a contact-sheet frame, a saved
-  picture, a reference the user brought), look at it as `references/HOST.md` says under "Looking at an
+  one exception. To look at one yourself (a still sheet, a contact-sheet frame, a picture,
+  a reference the user brought), look at it as `references/HOST.md` says under "Looking at an
   image". Never describe an image you have not looked at. Where the host cannot show one, say that
   you did not look, and let the user's review on the board stand in for your check.
 - **Where a URL came from decides what it is, never how it looks.** A URL a Picsart tool returned
@@ -363,6 +364,7 @@ The live scene is the preview. Export only:
 ## Evaluation
 
 Check your own work before the user sees it, as the `quality-review` skill says. At most two fix rounds. After that, go on and tell the user plainly what is still weak. A turn never ends with nothing to show.
+
 
 ## Voice
 
